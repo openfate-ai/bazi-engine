@@ -2,18 +2,25 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/hero-zh-small-dark.webp">
   <source media="(max-width: 700px)" srcset="learn/figures/hero-zh-small.webp">
   <source media="(prefers-color-scheme: dark)" srcset="learn/figures/hero-zh-dark.webp">
-  <img src="learn/figures/hero-zh.webp" width="100%" alt="OpenFate 子平八字引擎：1,112,328 筆八字排盤樣本，開源。真太陽時排盤、28 類格局、1,446 萬章解讀、1900 至 2026 年。">
+  <img src="learn/figures/hero-zh.webp" width="100%" alt="OpenFate 子平八字引擎。真太陽時排盤、28 類格局、111 萬筆命盤庫。npm install @openfate/bazi-engine">
 </picture>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@openfate/bazi-engine"><img alt="npm" src="https://img.shields.io/npm/v/@openfate/bazi-engine?style=flat-square&label=npm&labelColor=1f2328&color=e0301e"></a>
-  <a href="https://github.com/openfate-ai/bazi-engine/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/openfate-ai/bazi-engine/ci.yml?branch=main&style=flat-square&label=tests&labelColor=1f2328&color=57606a"></a>
-  <a href="LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-57606a?style=flat-square&labelColor=1f2328"></a>
-  <a href="corpus/DATASET-LICENSE.md"><img alt="Data: CC BY 4.0" src="https://img.shields.io/badge/data-CC%20BY%204.0-57606a?style=flat-square&labelColor=1f2328"></a>
-  <a href="https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0"><img alt="Corpus v2.1.0" src="https://img.shields.io/badge/corpus-v2.1.0-57606a?style=flat-square&labelColor=1f2328"></a>
+  <a href="https://www.npmjs.com/package/@openfate/bazi-engine"><img alt="npm" src="https://img.shields.io/npm/v/@openfate/bazi-engine?style=flat-square&label=npm&labelColor=0e0e0d&color=eaeaea"></a>
+  <a href="https://github.com/openfate-ai/bazi-engine/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/openfate-ai/bazi-engine/ci.yml?branch=main&style=flat-square&label=tests&labelColor=0e0e0d&color=eaeaea"></a>
+  <a href="LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-eaeaea?style=flat-square&labelColor=0e0e0d"></a>
+  <a href="corpus/DATASET-LICENSE.md"><img alt="Data: CC BY 4.0" src="https://img.shields.io/badge/data-CC%20BY%204.0-eaeaea?style=flat-square&labelColor=0e0e0d"></a>
+  <a href="https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0"><img alt="Corpus v2.1.0" src="https://img.shields.io/badge/corpus-v2.1.0-eaeaea?style=flat-square&labelColor=0e0e0d"></a>
 </p>
 
 <p align="center"><a href="https://openfate-ai.github.io/bazi-engine/library/"><strong>線上讀盤</strong></a>　·　<a href="https://openfate-ai.github.io/bazi-engine/library/atlas/">查 28 類格局</a>　·　<a href="https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0">下載命盤庫</a>　·　<a href="#developer">開發手冊</a>　·　<a href="README.en.md">English</a></p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/stats-zh-small-dark.webp">
+  <source media="(max-width: 700px)" srcset="learn/figures/stats-zh-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="learn/figures/stats-zh-dark.webp">
+  <img src="learn/figures/stats-zh.webp" width="100%" alt="1,112,328 筆排盤樣本、14,460,264 章生活解讀、28 類格局判準、1900 至 2026 年逐日取樣。">
+</picture>
 
 用 TypeScript 排四柱，也可以直接在線上讀盤。開放命盤庫收錄 **111 萬筆排盤樣本、1,446 萬章繁體中文生活解讀**。解讀附有盤面依據，可以從段落查回四柱或起運資料。
 

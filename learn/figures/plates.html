@@ -5,68 +5,78 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenFate 八字讀盤圖版 · Bazi figures</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@400;600;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!--
-    README figures. One black-and-white system with a single red for the character that changes the reading.
+    README figures. One black-and-white system; the character that changes the reading is set in reverse (light on dark).
     Render: node learn/figures/render.cjs  (writes light/dark × wide/small WebP files next to the README images)
     Add ?theme=dark to preview the dark versions.
   -->
   <style>
     :root {
       --bg: #ffffff;
-      --ink: #1f2328;
-      --muted: #656d76;
-      --rule: #d1d9e0;
-      --red: #e0301e;
-      --red-bg: #fdecea;
-      --sans: "Noto Sans TC", "PingFang TC", "Helvetica Neue", sans-serif;
+      --ink: #0e0e0d;
+      --muted: #6b6a66;
+      --rule: #d6d5d0;
+      --inv-bg: #0e0e0d;
+      --inv-ink: #ffffff;
+      --cover: #0e0e0d;
+      --cover-line: rgba(255,255,255,.07);
+      --serif: "Noto Serif TC", "Songti TC", serif;
+      --sans: "Noto Sans TC", "PingFang TC", sans-serif;
       --mono: "IBM Plex Mono", Menlo, Consolas, monospace;
     }
     :root[data-theme="dark"] {
       --bg: #0d1117;
       --ink: #f0f6fc;
       --muted: #9198a1;
-      --rule: #3d444d;
-      --red: #ff5a47;
-      --red-bg: #2d1412;
+      --rule: #30363d;
+      --inv-bg: #f0f6fc;
+      --inv-ink: #0d1117;
+      --cover: #010409;
+      --cover-line: rgba(255,255,255,.05);
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: #e6e6e3; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-    :root[data-theme="dark"] body { background: #010409; }
+    :root[data-theme="dark"] body { background: #000; }
     main { width: min(100%, 850px); margin: 0 auto; display: grid; gap: 24px; padding: 24px 0; }
     h2, p, dl, dd { margin: 0; }
-    figure { margin: 0; min-width: 0; background: var(--bg); padding: 30px 36px 32px; border-top: 4px solid var(--ink); }
-    figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
-    .kicker { font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .kicker b { color: var(--red); font-weight: 500; }
-    h2 { font: 900 30px/1.2 var(--sans); letter-spacing: -.01em; margin-top: 6px; }
-    .meta { font: 500 13px/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
-    .en { display: block; font: 400 13px/1.4 var(--mono); color: var(--muted); letter-spacing: 0; }
-    .red { color: var(--red); }
+    figure { margin: 0; min-width: 0; background: var(--bg); padding: 30px 36px 32px; border-top: 2px solid var(--ink); }
+    figcaption { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+    .kicker { font: 500 11.5px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .kicker b { color: var(--ink); font-weight: 500; }
+    h2 { font: 600 30px/1.25 var(--serif); letter-spacing: .06em; margin-top: 8px; }
+    .meta { font: 400 13px/1.3 var(--mono); color: var(--muted); white-space: nowrap; letter-spacing: .04em; }
+    .en { display: block; font: 400 12.5px/1.45 var(--mono); color: var(--muted); letter-spacing: .01em; }
+    .inv { background: var(--inv-bg); color: var(--inv-ink); }
 
     /* cover */
-    .cover { border: 2px solid var(--ink); padding: 26px 34px 30px; }
-    .cover .top { display: flex; justify-content: space-between; font: 500 14px/1 var(--mono); padding-bottom: 14px; border-bottom: 1.5px solid var(--ink); }
-    .cover .top b { color: var(--red); font-weight: 500; }
-    .cover .big { position: relative; padding: 22px 0 20px; }
-    .cover .num { font: 900 128px/1 var(--sans); letter-spacing: -.035em; }
-    .cover .line { font: 700 28px/1.3 var(--sans); margin-top: 26px; }
-    .cover .square { position: absolute; right: 0; top: 30px; width: 28px; height: 28px; background: var(--red); }
-    .cover .cols { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px solid var(--ink); padding-top: 14px; gap: 16px; }
-    .cover .cols span { display: block; font: 500 12px/1.3 var(--mono); color: var(--muted); }
-    .cover .cols strong { display: block; font: 700 19px/1.35 var(--sans); margin-top: 6px; }
+    .cover { position: relative; background: var(--cover); color: #f4f2ec; border: 0; padding: 76px 40px 64px; text-align: center; overflow: hidden; }
+    :root[data-theme="dark"] .cover { box-shadow: inset 0 0 0 1px #30363d; }
+    .cover:before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--cover-line) 0 1px, transparent 1px 60px); }
+    .cover > * { position: relative; }
+    .cover .kick { font: 400 13px/1 var(--mono); letter-spacing: .5em; color: #8c8a84; text-transform: uppercase; padding-left: .5em; }
+    .cover .title { font: 900 104px/1 var(--serif); letter-spacing: .26em; padding-left: .26em; margin-top: 30px; }
+    .cover .sub { font: 400 21px/1.4 var(--serif); color: #b9b6ad; margin-top: 30px; letter-spacing: .06em; }
+    .cover .sub i { font-style: normal; margin: 0 .9em; color: #6f6d67; }
+    .cover .cmd { display: inline-block; font: 400 13px/1 var(--mono); color: #8c8a84; margin-top: 38px; padding: 11px 16px; border: 1px solid #3a3936; }
+
+    /* stats strip */
+    .stats { display: grid; grid-template-columns: 1.25fr 1.3fr .7fr 1.2fr; border-top: 2px solid var(--ink); padding: 18px 4px 4px; }
+    .stats > div + div { padding-left: 20px; }
+    .stats dd { font: 600 34px/1.1 var(--serif); letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
+    .stats dt { font: 400 13px/1.4 var(--sans); color: var(--muted); margin-top: 6px; }
 
     /* one character apart */
-    .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding-top: 22px; }
+    .charts { display: grid; grid-template-columns: 1fr 1fr; padding-top: 22px; }
     .charts > div + div { border-left: 1px solid var(--rule); padding-left: 32px; }
     .charts > div:first-child { padding-right: 32px; }
-    .chart-name { font: 700 16px/1.3 var(--sans); display: flex; justify-content: space-between; align-items: baseline; }
-    .chart-name span { font: 500 12px/1 var(--mono); color: var(--muted); }
+    .chart-name { font: 600 17px/1.3 var(--serif); letter-spacing: .06em; display: flex; justify-content: space-between; align-items: baseline; }
+    .chart-name span { font: 400 11.5px/1 var(--mono); color: var(--muted); letter-spacing: .14em; }
     .pillars { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 14px; text-align: center; }
-    .pillars i { font: 500 11px/1 var(--mono); font-style: normal; color: var(--muted); letter-spacing: .06em; display: block; margin-bottom: 10px; }
-    .pillars b { display: block; font: 700 50px/1.18 var(--sans); }
-    .pillars b.hit { color: var(--red); outline: 2px solid var(--red); outline-offset: -2px; background: var(--red-bg); margin: 0 6px; }
-    .foot { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; font: 500 15px/1.45 var(--sans); }
+    .pillars i { font: 400 11px/1 var(--mono); font-style: normal; color: var(--muted); letter-spacing: .08em; display: block; margin-bottom: 10px; }
+    .pillars b { display: block; font: 600 50px/1.2 var(--serif); }
+    .pillars b.hit { background: var(--inv-bg); color: var(--inv-ink); margin: 2px 6px 0; }
+    .foot { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font: 400 15px/1.45 var(--serif); }
     .foot .en { text-align: right; }
 
     /* hidden stems */
@@ -74,49 +84,49 @@
     .pair > div + div { border-left: 1px solid var(--rule); padding-left: 32px; }
     .pair > div:first-child { padding-right: 32px; }
     .hour { display: flex; align-items: baseline; gap: 16px; }
-    .hour time { font: 500 22px/1 var(--mono); }
-    .hour strong { font: 900 58px/1.1 var(--sans); letter-spacing: .04em; }
+    .hour time { font: 400 20px/1 var(--mono); color: var(--muted); }
+    .hour strong { font: 600 58px/1.1 var(--serif); letter-spacing: .08em; }
     .stems { margin-top: 16px; display: flex; align-items: baseline; gap: 12px; }
-    .stems small { font: 500 12px/1 var(--mono); color: var(--muted); }
-    .stems span { font: 700 28px/1.2 var(--sans); letter-spacing: .12em; }
-    .stems span b { color: var(--red); border-bottom: 3px solid var(--red); }
-    .finding { margin-top: 14px; font: 500 15px/1.4 var(--sans); }
+    .stems small { font: 400 12px/1 var(--mono); color: var(--muted); }
+    .stems span { font: 600 28px/1.2 var(--serif); letter-spacing: .14em; }
+    .stems span b { background: var(--inv-bg); color: var(--inv-ink); padding: 0 .12em 0 .16em; font-weight: 600; }
+    .finding { margin-top: 14px; font: 400 15px/1.4 var(--serif); }
 
     /* branch pairs */
     .rel-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
-    .rel-title time { font: 500 26px/1 var(--mono); }
-    .rel-title strong { font: 900 22px/1.2 var(--sans); }
+    .rel-title time { font: 400 24px/1 var(--mono); }
+    .rel-title strong { font: 600 22px/1.2 var(--serif); letter-spacing: .06em; }
     .route { display: grid; grid-template-columns: auto minmax(16px, 1fr) 7.5em; gap: 12px; align-items: center; margin-top: 10px; }
-    .route .ends { font: 700 24px/1.2 var(--sans); letter-spacing: .04em; }
-    .route .wire { height: 0; border-top: 2px solid var(--ink); }
-    .route.clash .wire { border-top: 2px dashed var(--muted); }
-    .route .meaning { font: 700 14px/1.3 var(--sans); text-align: right; }
-    .route .meaning .en { display: inline; margin-left: 6px; font-size: 12px; }
-    .key { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--rule); font: 500 14px/1.4 var(--sans); display: flex; justify-content: space-between; gap: 16px; }
+    .route .ends { font: 600 24px/1.25 var(--serif); letter-spacing: .04em; }
+    .route .ends b { font-weight: 600; background: var(--inv-bg); color: var(--inv-ink); padding: 0 .08em; }
+    .route .wire { height: 0; border-top: 1.5px solid var(--ink); }
+    .route.clash .wire { border-top: 1.5px dashed var(--muted); }
+    .route .meaning { font: 600 14px/1.3 var(--serif); text-align: right; }
+    .route .meaning .en { display: inline; margin-left: 6px; font-size: 11.5px; font-weight: 400; }
+    .key { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--rule); font: 400 14px/1.4 var(--serif); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 
     /* sampling */
     .counts { display: grid; grid-template-columns: 1fr 1fr 1.25fr; margin: 24px 0 22px; }
     .counts > div { display: flex; flex-direction: column-reverse; gap: 6px; }
     .counts > div + div { border-left: 1px solid var(--rule); padding-left: 22px; }
-    .counts dt { font: 700 15px/1.3 var(--sans); }
-    .counts dd { font: 900 54px/1 var(--sans); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-    .counts > div:last-child dd { color: var(--red); }
-    .cadence { display: grid; grid-template-columns: max-content 1fr max-content; align-items: center; gap: 14px; padding-top: 14px; border-top: 1px solid var(--ink); font: 500 13px var(--mono); }
+    .counts dt { font: 600 15px/1.3 var(--serif); }
+    .counts dd { font: 600 52px/1 var(--serif); letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
+    .cadence { display: grid; grid-template-columns: max-content 1fr max-content; align-items: center; gap: 14px; padding-top: 14px; border-top: 1px solid var(--rule); font: 400 13px var(--mono); color: var(--muted); }
     .ticks { position: relative; display: flex; justify-content: space-between; align-items: flex-end; height: 14px; }
-    .ticks:before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; border-top: 1.5px solid var(--ink); }
-    .ticks b { width: 1.5px; height: 8px; background: var(--ink); }
+    .ticks:before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; border-top: 1px solid var(--ink); }
+    .ticks b { width: 1px; height: 8px; background: var(--ink); }
     .ticks b:first-child, .ticks b:last-child { height: 14px; }
 
     /* rule trace */
     .trace-body { display: grid; grid-template-columns: 30% 1fr; align-items: center; padding-top: 22px; }
-    .relation-type { font: 900 64px/1 var(--sans); }
-    .relation-type .en { margin-top: 10px; font-size: 14px; }
+    .relation-type { font: 600 64px/1 var(--serif); letter-spacing: .06em; }
+    .relation-type .en { margin-top: 12px; font-size: 13px; letter-spacing: .08em; }
     .receipt { border-left: 1px solid var(--rule); padding-left: 28px; }
     .receipt > div { display: grid; grid-template-columns: 6em 1fr; align-items: baseline; gap: 8px; padding: 8px 0; }
     .receipt > div + div { border-top: 1px solid var(--rule); }
-    .receipt dt { font: 500 12px/1.3 var(--mono); color: var(--muted); }
-    .receipt dd { font: 500 16px/1.35 var(--mono); overflow-wrap: anywhere; }
-    .receipt dd b { color: var(--red); font-weight: 500; }
+    .receipt dt { font: 400 12px/1.3 var(--mono); color: var(--muted); }
+    .receipt dd { font: 400 16px/1.35 var(--mono); overflow-wrap: anywhere; }
+    .receipt dd b { font-weight: 400; background: var(--inv-bg); color: var(--inv-ink); padding: 0 .15em; }
 
     @media (max-width: 590px) {
       main { gap: 14px; }
@@ -124,41 +134,45 @@
       h2 { font-size: 23px; }
       figcaption { align-items: flex-start; gap: 8px; }
       .meta { font-size: 11px; padding-top: 2px; }
-      .cover { padding: 18px 18px 20px; }
-      .cover .top { font-size: 11px; padding-bottom: 10px; }
-      .cover .big { padding: 16px 0 14px; }
-      .cover .num { font-size: 66px; }
-      .cover .line { font-size: 19px; margin-top: 14px; }
-      .cover .square { width: 16px; height: 16px; top: 22px; }
-      .cover .cols { grid-template-columns: 1fr 1fr; row-gap: 12px; padding-top: 12px; }
-      .cover .cols span { font-size: 10.5px; }
-      .cover .cols strong { font-size: 15px; margin-top: 3px; }
+      .kicker { font-size: 10.5px; letter-spacing: .1em; }
+      .cover { padding: 44px 16px 38px; }
+      .cover:before { background: repeating-linear-gradient(90deg, var(--cover-line) 0 1px, transparent 1px 40px); }
+      .cover .kick { font-size: 10px; letter-spacing: .3em; }
+      .cover .title { font-size: 56px; margin-top: 20px; letter-spacing: .18em; padding-left: .18em; }
+      .cover .sub { font-size: 14px; margin-top: 18px; }
+      .cover .sub i { margin: 0 .5em; }
+      .cover .cmd { font-size: 11px; margin-top: 24px; padding: 8px 10px; }
+      .stats { grid-template-columns: 1fr 1fr; row-gap: 16px; padding-top: 14px; }
+      .stats > div + div { padding-left: 0; }
+      .stats > div:nth-child(even) { padding-left: 16px; }
+      .stats dd { font-size: 27px; }
+      .stats dt { font-size: 12px; }
       .charts, .pair { grid-template-columns: 1fr; padding-top: 6px; }
       .charts > div, .pair > div { padding: 14px 0 !important; }
       .charts > div + div, .pair > div + div { border-left: 0; border-top: 1px solid var(--rule); }
       .pillars b { font-size: 40px; }
       .pillars i { margin-bottom: 6px; }
       .foot, .key { display: block; font-size: 13.5px; margin-top: 6px; }
-      .foot .en { text-align: left; margin-top: 4px; font-size: 12px; }
-      .key .en { margin-top: 4px; font-size: 12px; }
-      .hour time { font-size: 18px; }
+      .foot .en { text-align: left; margin-top: 4px; font-size: 11.5px; }
+      .key .en { margin-top: 4px; font-size: 11.5px; }
+      .hour time { font-size: 16px; }
       .hour strong { font-size: 44px; }
       .stems span { font-size: 24px; }
       .finding { font-size: 14px; }
-      .rel-title time { font-size: 21px; }
+      .rel-title time { font-size: 19px; }
       .rel-title strong, .route .ends { font-size: 19px; }
       .route { grid-template-columns: auto minmax(12px, 1fr) auto; }
       .route .meaning .en { display: none; }
       .counts { display: block; margin: 8px 0 12px; }
       .counts > div, .counts > div + div { flex-direction: row-reverse; justify-content: space-between; align-items: center; border-left: 0; padding: 10px 0; }
       .counts > div + div { border-top: 1px solid var(--rule); }
-      .counts dd { font-size: 36px; }
+      .counts dd { font-size: 34px; }
       .counts dt { font-size: 14px; }
       .cadence { font-size: 11px; gap: 8px; }
       .trace-body { display: block; padding-top: 14px; }
       .relation-type { font-size: 44px; }
       .relation-type .en { display: inline; margin-left: 10px; }
-      .receipt { border-left: 0; border-top: 1px solid var(--ink); padding: 6px 0 0; margin-top: 14px; }
+      .receipt { border-left: 0; border-top: 1px solid var(--rule); padding: 6px 0 0; margin-top: 14px; }
       .receipt > div { grid-template-columns: 4.6em 1fr; }
       .receipt dd { font-size: 13.5px; }
     }
@@ -171,25 +185,25 @@
 <body>
   <main>
     <figure id="hero-zh" class="cover" lang="zh-Hant">
-      <div class="top"><span>@openfate/bazi-engine</span><b>v2.2.0</b></div>
-      <div class="big"><div class="num">1,112,328</div><div class="line">筆八字排盤樣本，開源。</div><i class="square"></i></div>
-      <div class="cols">
-        <div><span>01 ENGINE</span><strong>真太陽時排盤</strong></div>
-        <div><span>02 ATLAS</span><strong>28 類格局</strong></div>
-        <div><span>03 READINGS</span><strong>1,446 萬章解讀</strong></div>
-        <div><span>04 DATA</span><strong>1900–2026</strong></div>
-      </div>
+      <div class="kick">OpenFate · Bazi Engine · v2.2.0</div>
+      <div class="title">子平八字</div>
+      <div class="sub">真太陽時排盤<i>·</i>28 類格局<i>·</i>111 萬筆命盤庫</div>
+      <div class="cmd">npm install @openfate/bazi-engine</div>
     </figure>
 
     <figure id="hero-en" class="cover" lang="en">
-      <div class="top"><span>@openfate/bazi-engine</span><b>v2.2.0</b></div>
-      <div class="big"><div class="num">1,112,328</div><div class="line">Bazi chart records, open source.</div><i class="square"></i></div>
-      <div class="cols">
-        <div><span>01 ENGINE</span><strong>True Solar Time</strong></div>
-        <div><span>02 ATLAS</span><strong>28 patterns</strong></div>
-        <div><span>03 READINGS</span><strong>14.46M chapters</strong></div>
-        <div><span>04 DATA</span><strong>1900–2026</strong></div>
-      </div>
+      <div class="kick">OpenFate · Bazi Engine · v2.2.0</div>
+      <div class="title">子平八字</div>
+      <div class="sub">True Solar Time<i>·</i>28 patterns<i>·</i>1.11M chart records</div>
+      <div class="cmd">npm install @openfate/bazi-engine</div>
+    </figure>
+
+    <figure id="stats-zh" style="padding:0 0 6px;border:0">
+      <dl class="stats"><div><dd>1,112,328</dd><dt>筆排盤樣本</dt></div><div><dd>14,460,264</dd><dt>章生活解讀</dt></div><div><dd>28</dd><dt>類格局判準</dt></div><div><dd>1900–2026</dd><dt>逐日取樣</dt></div></dl>
+    </figure>
+
+    <figure id="stats-en" style="padding:0 0 6px;border:0">
+      <dl class="stats"><div><dd>1,112,328</dd><dt>chart records</dt></div><div><dd>14,460,264</dd><dt>reading chapters</dt></div><div><dd>28</dd><dt>pattern rules</dt></div><div><dd>1900–2026</dd><dt>sampled daily</dt></div></dl>
     </figure>
 
     <figure id="one-character">
@@ -239,15 +253,15 @@
         <div>
           <p class="rel-title"><time>06:30</time><strong>卯時</strong></p>
           <p class="route"><span class="ends">戌 · 卯</span><span class="wire"></span><span class="meaning">六合<span class="en">Combine</span></span></p>
-          <p class="route clash"><span class="ends">酉 · <b class="red">卯</b></span><span class="wire"></span><span class="meaning">相沖<span class="en">Clash</span></span></p>
+          <p class="route clash"><span class="ends">酉 · <b>卯</b></span><span class="wire"></span><span class="meaning">相沖<span class="en">Clash</span></span></p>
         </div>
         <div>
           <p class="rel-title"><time>08:30</time><strong>辰時</strong></p>
-          <p class="route clash"><span class="ends">戌 · <b class="red">辰</b></span><span class="wire"></span><span class="meaning">相沖<span class="en">Clash</span></span></p>
+          <p class="route clash"><span class="ends">戌 · <b>辰</b></span><span class="wire"></span><span class="meaning">相沖<span class="en">Clash</span></span></p>
           <p class="route"><span class="ends">酉 · 辰</span><span class="wire"></span><span class="meaning">六合<span class="en">Combine</span></span></p>
         </div>
       </div>
-      <p class="key"><span>月支戌，日支酉。實線六合，虛線相沖。</span><span class="en">戌 month · 酉 day · solid combine · dashed clash</span></p>
+      <p class="key"><span>月支戌，日支酉。實線六合，虛線相沖。</span><span class="en">戌 month · 酉 day · solid = combine · dashed = clash</span></p>
     </figure>
 
     <figure id="sampling">

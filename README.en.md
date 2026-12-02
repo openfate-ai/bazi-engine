@@ -2,18 +2,25 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/hero-en-small-dark.webp">
   <source media="(max-width: 700px)" srcset="learn/figures/hero-en-small.webp">
   <source media="(prefers-color-scheme: dark)" srcset="learn/figures/hero-en-dark.webp">
-  <img src="learn/figures/hero-en.webp" width="100%" alt="OpenFate Bazi Engine: 1,112,328 Bazi chart records, open source. True Solar Time, 28 patterns, 14.46 million reading chapters, 1900 to 2026.">
+  <img src="learn/figures/hero-en.webp" width="100%" alt="OpenFate Bazi Engine (子平八字). True Solar Time, 28 patterns, 1.11 million chart records. npm install @openfate/bazi-engine">
 </picture>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@openfate/bazi-engine"><img alt="npm" src="https://img.shields.io/npm/v/@openfate/bazi-engine?style=flat-square&label=npm&labelColor=1f2328&color=e0301e"></a>
-  <a href="https://github.com/openfate-ai/bazi-engine/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/openfate-ai/bazi-engine/ci.yml?branch=main&style=flat-square&label=tests&labelColor=1f2328&color=57606a"></a>
-  <a href="LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-57606a?style=flat-square&labelColor=1f2328"></a>
-  <a href="corpus/DATASET-LICENSE.md"><img alt="Data: CC BY 4.0" src="https://img.shields.io/badge/data-CC%20BY%204.0-57606a?style=flat-square&labelColor=1f2328"></a>
-  <a href="https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0"><img alt="Corpus v2.1.0" src="https://img.shields.io/badge/corpus-v2.1.0-57606a?style=flat-square&labelColor=1f2328"></a>
+  <a href="https://www.npmjs.com/package/@openfate/bazi-engine"><img alt="npm" src="https://img.shields.io/npm/v/@openfate/bazi-engine?style=flat-square&label=npm&labelColor=0e0e0d&color=eaeaea"></a>
+  <a href="https://github.com/openfate-ai/bazi-engine/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/openfate-ai/bazi-engine/ci.yml?branch=main&style=flat-square&label=tests&labelColor=0e0e0d&color=eaeaea"></a>
+  <a href="LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-eaeaea?style=flat-square&labelColor=0e0e0d"></a>
+  <a href="corpus/DATASET-LICENSE.md"><img alt="Data: CC BY 4.0" src="https://img.shields.io/badge/data-CC%20BY%204.0-eaeaea?style=flat-square&labelColor=0e0e0d"></a>
+  <a href="https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0"><img alt="Corpus v2.1.0" src="https://img.shields.io/badge/corpus-v2.1.0-eaeaea?style=flat-square&labelColor=0e0e0d"></a>
 </p>
 
 <p align="center"><a href="https://openfate-ai.github.io/bazi-engine/library/"><strong>Read a chart</strong></a>　·　<a href="https://openfate-ai.github.io/bazi-engine/library/atlas/">Explore 28 patterns</a>　·　<a href="https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0">Download the corpus</a>　·　<a href="#developer">Developer guide</a>　·　<a href="README.md">繁體中文</a></p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/stats-en-small-dark.webp">
+  <source media="(max-width: 700px)" srcset="learn/figures/stats-en-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="learn/figures/stats-en-dark.webp">
+  <img src="learn/figures/stats-en.webp" width="100%" alt="1,112,328 chart records, 14,460,264 reading chapters, 28 pattern rules, sampled daily from 1900 to 2026.">
+</picture>
 
 Calculate the Four Pillars in TypeScript or open a chart in your browser. The public corpus contains **1.11 million chart records and 14.46 million reading chapters** in Traditional Chinese. Each passage points back to the chart features it uses.
 

@@ -8,7 +8,7 @@ const fs = require('node:fs');
 
 const dir = __dirname;
 const page = pathToFileURL(path.join(dir, 'plates.html')).href;
-const ids = ['hero-zh', 'hero-en', 'one-character', 'hidden-stems', 'branch-pairs', 'sampling', 'rule-trace'];
+const ids = ['hero-zh', 'hero-en', 'stats-zh', 'stats-en', 'one-character', 'hidden-stems', 'branch-pairs', 'sampling', 'rule-trace'];
 const sizes = { '': 850, '-small': 390 };
 const themes = { '': 'light', '-dark': 'dark' };
 
