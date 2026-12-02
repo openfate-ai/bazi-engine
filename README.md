@@ -1,39 +1,45 @@
 # OpenFate 子平八字引擎
 
-**任鐵樵怎麼看自己的八字？** 他在《滴天髓闡微》裡並列兩張命盤，七個字相同，其中一張是他自己的。你可以讀他的原註，也可以用 OpenFate 重排這組四柱。
+用 TypeScript 排四柱、查格局。公開命盤庫收錄 **111 萬筆排盤樣本**與 **1,446 萬章生活解讀**。
 
-開源 TypeScript 引擎，收錄 **111 萬筆排盤樣本、1,446 萬章生活解讀**與超過 1 億筆流年推演。想學月令取格，可以從沈孝瞻《子平真詮》的命例入門。想自己改判，可以下載樣本，用自己的規則重跑。[月令取格教材](learn/schools.md) · [28 個格局的公開判準](corpus/ATLAS.md)
+[**線上讀盤**](https://openfate-ai.github.io/bazi-engine/library/) · [查 28 類格局](https://openfate-ai.github.io/bazi-engine/library/atlas/) · [下載命盤庫](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0) · [English](README.en.md)
 
-[**線上讀 13 章**](https://openfate-ai.github.io/bazi-engine/library/) · [28 個格局與命例](https://openfate-ai.github.io/bazi-engine/library/atlas/) · [按問題找盤](https://openfate-ai.github.io/bazi-engine/library/search/) · [雙盤對照](https://openfate-ai.github.io/bazi-engine/compare/) · [下載命盤庫](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0) · [命例教材](learn/README.md) · [English](README.en.md)
-
-<a id="one-character"></a>
-
-## 《一字之差》哪一張是任鐵樵的八字？
-
-| 《滴天髓闡微》〈官殺〉 | 年柱 | 月柱 | 日柱 | 時柱 |
-| --- | --- | --- | --- | --- |
-| 第一張 | 癸**丑** | 戊午 | 丙午 | 壬辰 |
-| 第二張 | 癸**巳** | 戊午 | 丙午 | 壬辰 |
+<p><a id="one-character"></a><a id="一字之差哪一張是任鐵樵的八字"></a>
+<picture>
+  <source media="(max-width: 560px)" srcset="learn/one-character-mobile.webp">
+  <source media="(max-width: 1023px)" srcset="learn/one-character-tablet.webp">
+  <img width="100%" src="learn/one-character.webp" title="書冊為封面示意圖，命例取自《滴天髓闡微》〈官殺〉。" alt="《一字之差》對讀任鐵樵《滴天髓闡微》兩例。依年、月、日、時排列，第一造是癸丑、戊午、丙午、壬辰，第二造是癸巳、戊午、丙午、壬辰。兩造只差年支丑與巳。">
+</picture></p>
 
 <details>
-<summary>看任鐵樵的答案</summary>
+<summary><strong>哪一張是任鐵樵自己的八字？</strong>　展開原註</summary>
 
-第二張。任鐵樵在這張盤下寫道「此鐵樵自造」。他看的是年干癸與月干戊相合。第一張的丑是濕土，能蓄水，癸水還有根，所以他判戊癸合而不化。到了自己的盤，年支換成巳，火勢更旺，他便判為戊癸合而化火。[任鐵樵增註《滴天髓闡微》〈官殺〉「四曰合官留殺格」](https://zh.wikisource.org/zh-hant/滴天髓闡微#二十一、官杀)
+第二張。任鐵樵在《滴天髓闡微》〈官殺〉寫下「此鐵樵自造」。兩張盤都是年干癸與月干戊相合。第一張的丑是濕土，能蓄水，癸水還有根，所以他判戊癸合而不化。到了自己的盤，年支換成巳，火勢更旺，他便判為戊癸合而化火。[讀〈官殺〉「四曰合官留殺格」原文](https://zh.wikisource.org/zh-hant/滴天髓闡微#二十一、官杀)
+
+| 原書命例 | 年柱 | 月柱 | 日柱 | 時柱 |
+| --- | --- | --- | --- | --- |
+| 第一造 | 癸**丑** | 戊午 | 丙午 | 壬辰 |
+| 第二造 | 癸**巳** | 戊午 | 丙午 | 壬辰 |
 
 </details>
 
-現代命盤庫裡也找得到任鐵樵自記的四柱。1953 年 6 月 24 日和 2013 年 6 月 9 日，兩天都取上午 8 點半，固定東經 120°、UTC+8。換算真太陽時後，可以逐柱與原書核對。[打開 1953 年同盤](https://openfate-ai.github.io/bazi-engine/library/#id=1953-06-24T08%3A30%3A00%2B08%3A00%2Fmale) · [打開 2013 年同盤](https://openfate-ai.github.io/bazi-engine/library/#id=2013-06-09T08%3A30%3A00%2B08%3A00%2Fmale)
+兩個現代樣本都排出任鐵樵自記的四柱。兩例皆取東經 120°、UTC+8 的上午 8 點半，並已換算真太陽時。
 
-## 換個時辰，解讀差在哪裡？
+[打開 1953-06-24 命盤](https://openfate-ai.github.io/bazi-engine/library/#id=1953-06-24T08%3A30%3A00%2B08%3A00%2Fmale) · [打開 2013-06-09 命盤](https://openfate-ai.github.io/bazi-engine/library/#id=2013-06-09T08%3A30%3A00%2B08%3A00%2Fmale)
 
-<div>
-<a href="https://openfate-ai.github.io/bazi-engine/compare/"><picture>
-  <source media="(max-width: 600px)" srcset="learn/cover-mobile.webp">
-  <img src="learn/cover.webp" alt="1997 年 8 月 15 日，08:30 與 12:30 的前三柱同為丁丑、戊申、己丑。時柱由戊辰換成庚午。點圖可比較兩張盤。" width="100%">
-</picture></a>
-</div>
+## 從哪裡開始
 
-同一天，早上八點半是戊辰時，中午十二點半是庚午時。點圖就能讀到兩篇不同的感情建議，還能查出選中每一段的規則。命盤庫從 1900 年收錄至 2026 年，涵蓋 **402,736 種不同四柱**，每筆樣本附 13 章繁體中文解讀。
+- **自己看盤**　輸入生辰排一張盤，或並排讀兩個時辰的感情章。資料庫每筆有 13 章繁體中文解讀。[排自己的八字](https://openfate.ai/zh-hant/bazi-chart) · [雙盤對照](https://openfate-ai.github.io/bazi-engine/compare/)
+- **跟著古籍學**　從沈孝瞻《子平真詮》讀月令取格，再拿一張盤找出月支藏了哪些字、哪個字透出。[月令命例](learn/schools.md) · [圖解與書目](#classics)
+- **做排盤工具**　在本機用 JavaScript 取得四柱，或把引擎接進 Claude、Cursor。[SDK 範例](#sdk-start) · [MCP 安裝](https://github.com/openfate-ai/openfate-mcp#install)
+- **研究命盤資料**　先取一個年份，用出生 ID 對讀原盤、成稿與流年。1900 至 2026 年的資料庫涵蓋 402,736 種不同四柱。[單年下載](#download-year) · [按問題找盤](https://openfate-ai.github.io/bazi-engine/library/search/)
+
+<details>
+<summary>複製一句指令，請程式助理在本機開啟示範</summary>
+
+> 請把 `https://github.com/openfate-ai/bazi-engine` 複製到新的資料夾，在專案根目錄執行 `npm ci` 和 `npm run build:pages`。用 `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` 啟動，再開啟 `http://127.0.0.1:8000/compare/`，並排顯示範例的兩張盤。
+
+</details>
 
 ## 這張盤為什麼取這個格？
 
@@ -41,25 +47,16 @@
 
 格局圖鑑收錄 **12 個月令分類、16 個特殊格局**。每個分類都可以查看符合條件的盤、差一項的對照命例，再加入六合、相沖或起運條件縮小範圍。[格局與命例目錄](https://openfate-ai.github.io/bazi-engine/library/atlas/) · [取格規則與全量核對](corpus/ATLAS.md)
 
-## 從哪裡開始
-
-| 你想做什麼 | 可以先做的第一件事 |
-| --- | --- |
-| 看自己的八字 | [線上排一張盤](https://openfate.ai/zh-hant/bazi-chart)。想先看範例，可直接打開下方的雙盤對照。 |
-| 做排盤網站 | [安裝 JavaScript SDK](#sdk-start)，用一個出生輸入取得四柱，再用回傳的欄位畫出命盤。 |
-| 做命理 AI 或研究資料 | [先下載 1991 年](#download-year)。用出生 ID 把盤面、成稿和逐年資料接起來，再挑要研究的章節。 |
-| 在 Claude 或 Cursor 裡排盤 | [安裝 OpenFate MCP](https://github.com/openfate-ai/openfate-mcp#install)，把同一個引擎接進對話。 |
-| 學會自己看一張盤 | [從合沖圖和原書命式開始](#classics)。看完把答案遮住，試讀下一張盤。 |
-
-<details>
-<summary>複製一句指令，請程式助理在本機開啟示範</summary>
-
-
-> 請把 `https://github.com/openfate-ai/bazi-engine` 複製到新的資料夾，在專案根目錄執行 `npm ci` 和 `npm run build:pages`。用 `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` 啟動，再開啟 `http://127.0.0.1:8000/compare/`，並排顯示範例的兩張盤。
-
-</details>
+<a id="換個時辰解讀差在哪裡"></a>
 
 ## 看一張盤怎麼變成一段解讀
+
+<div>
+<a href="https://openfate-ai.github.io/bazi-engine/compare/"><picture>
+  <source media="(max-width: 600px)" srcset="learn/cover-mobile.webp">
+  <img src="learn/cover.webp" alt="1997 年 8 月 15 日，08:30 與 12:30 的前三柱同為丁丑、戊申、己丑。時柱由戊辰換成庚午。點圖可比較兩張盤。" width="100%">
+</picture></a>
+</div>
 
 1997 年 8 月 15 日，女命，東經 120°、UTC+8。兩張盤都採真太陽時、子初換日，年、月、日三柱都是 **丁丑、戊申、己丑**。換了出生時刻，日支「丑」遇到的時支就不同了。
 
@@ -197,7 +194,9 @@ print(chart["readings"]["work"]["evidence"])
 
 <a id="sdk-start"></a>
 
-## 用 JavaScript 重現首頁的兩張盤
+<a id="用-javascript-重現首頁的兩張盤"></a>
+
+## 用 JavaScript 重排 1997 年的兩張盤
 
 [![npm 版本](https://img.shields.io/npm/v/@openfate/bazi-engine)](https://www.npmjs.com/package/@openfate/bazi-engine) [![SDK 測試與建置](https://github.com/openfate-ai/bazi-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/openfate-ai/bazi-engine/actions/workflows/ci.yml)
 

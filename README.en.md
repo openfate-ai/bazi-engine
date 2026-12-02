@@ -1,28 +1,45 @@
 # OpenFate Bazi Engine (Four Pillars)
 
-**How did Ren Tieqiao read his own BaZi chart?** In his commentary on *Di Tian Sui* (《滴天髓闡微》), he set it beside a chart that differs by a single character. You can read his explanation and reproduce the same Four Pillars in the modern chart library.
+Calculate the Four Pillars in TypeScript. The open corpus contains **1.11 million chart samples** and **14.46 million reading chapters** in Traditional Chinese.
 
-This open-source TypeScript engine comes with **1.11 million chart samples, 14.46 million reading chapters** and over 100 million annual projections. The atlas publishes the criteria for all 28 pattern categories. [Pattern rules and corpus counts](corpus/ATLAS.md)
+[**Read a chart**](https://openfate-ai.github.io/bazi-engine/library/) · [Explore 28 chart patterns](https://openfate-ai.github.io/bazi-engine/library/atlas/) · [Download the corpus](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0) · [繁體中文](README.md)
 
-[**Browse the 13 chapters**](https://openfate-ai.github.io/bazi-engine/library/) · [28 classical pattern entries](https://openfate-ai.github.io/bazi-engine/library/atlas/) · [Search by chart pattern](https://openfate-ai.github.io/bazi-engine/library/search/) · [Compare two birth times](https://openfate-ai.github.io/bazi-engine/compare/) · [Download the corpus](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0) · [English field guide](learn/en.md) · [繁體中文](README.md)
-
-<a id="one-character"></a>
-
-## Which of these charts did Ren Tieqiao call his own?
-
-| Chart in Ren’s commentary | Year | Month | Day | Hour |
-| --- | --- | --- | --- | --- |
-| First | 癸**丑** | 戊午 | 丙午 | 壬辰 |
-| Second | 癸**巳** | 戊午 | 丙午 | 壬辰 |
+<p><a id="one-character"></a><a id="which-of-these-charts-did-ren-tieqiao-call-his-own"></a>
+<picture>
+  <source media="(max-width: 560px)" srcset="learn/one-character-mobile.webp">
+  <source media="(max-width: 1023px)" srcset="learn/one-character-tablet.webp">
+  <img width="100%" src="learn/one-character.webp" title="The books are a cover illustration. The charts come from Ren’s commentary, 官殺." alt="One Character Apart. Two charts from Ren Tieqiao’s commentary, in year, month, day and hour order. Chart A reads 癸丑, 戊午, 丙午, 壬辰. Chart B reads 癸巳, 戊午, 丙午, 壬辰. Only the year branch changes, from 丑 to 巳.">
+</picture></p>
 
 <details>
-<summary>Read Ren’s answer</summary>
+<summary><strong>Which chart did Ren Tieqiao call his own?</strong> Read his answer.</summary>
 
-The second chart was his. Ren looked at the year stem 癸 (water) and the month stem 戊 (earth). In the first chart, he wrote, the damp earth of 丑 retained water, so the two stems combined without transforming. In his own chart, 巳 strengthened fire. There he read the same combination as transforming into fire. [Ren’s commentary, 官殺, under 四曰合官留殺格](https://zh.wikisource.org/zh-hant/滴天髓闡微#二十一、官杀)
+Chart B. In his commentary on *Di Tian Sui* (《滴天髓闡微》), Ren looked at the year stem 癸 (water) and the month stem 戊 (earth). In Chart A, he wrote, the damp earth of 丑 retained water, so the stems combined without transforming. In his own chart, 巳 strengthened fire. He read the same combination as transforming into fire. [Ren’s commentary, 官殺, under 四曰合官留殺格](https://zh.wikisource.org/zh-hant/滴天髓闡微#二十一、官杀)
+
+| Chart | Year | Month | Day | Hour |
+| --- | --- | --- | --- | --- |
+| A | 癸**丑** | 戊午 | 丙午 | 壬辰 |
+| B | 癸**巳** | 戊午 | 丙午 | 壬辰 |
 
 </details>
 
-Two dates in the modern corpus reproduce his Four Pillars. Both samples use 08:30 civil time at 120° east, UTC+8, with True Solar Time correction. [Open June 24, 1953](https://openfate-ai.github.io/bazi-engine/library/#id=1953-06-24T08%3A30%3A00%2B08%3A00%2Fmale) · [Open June 9, 2013](https://openfate-ai.github.io/bazi-engine/library/#id=2013-06-09T08%3A30%3A00%2B08%3A00%2Fmale)
+Two dates in the modern corpus reproduce Ren’s Four Pillars. Both samples use 08:30 civil time at 120° east, UTC+8, with True Solar Time correction.
+
+[Open the June 24, 1953 chart](https://openfate-ai.github.io/bazi-engine/library/#id=1953-06-24T08%3A30%3A00%2B08%3A00%2Fmale) · [Open the June 9, 2013 chart](https://openfate-ai.github.io/bazi-engine/library/#id=2013-06-09T08%3A30%3A00%2B08%3A00%2Fmale)
+
+## Start here
+
+- **Read a chart.** Enter a birth time, or compare two hours and see which rule selected each relationship reading. [Calculate your chart](https://openfate.ai/en/bazi-chart) · [Compare two charts](https://openfate-ai.github.io/bazi-engine/compare/)
+- **Study a classical case.** Start with hidden stems, then follow the same chart through two classical readings. [English field guide](learn/en.md) · [Sources and editions](learn/sources.md)
+- **Build with the engine.** Calculate the Four Pillars locally in JavaScript or connect the engine to Claude or Cursor. [SDK example](#reproduce-the-example) · [Install the MCP server](https://github.com/openfate-ai/openfate-mcp#install)
+- **Work with the data.** Download one birth year and join its charts, readings and annual observations by birth ID. [Download one year](#download-one-year) · [Search by chart pattern](https://openfate-ai.github.io/bazi-engine/library/search/)
+
+<details>
+<summary>Run the comparison on your own computer</summary>
+
+To run the comparison page locally, clone this repository, run `npm ci` and `npm run build:pages` in its root, then run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`. Open `http://127.0.0.1:8000/compare/` in your browser.
+
+</details>
 
 ## How the birth hour changes a reading
 
@@ -34,21 +51,6 @@ Two dates in the modern corpus reproduce his Four Pillars. Both samples use 08:3
 </div>
 
 On August 15, 1997, changing the birth time from 08:30 to 12:30 changes the hour pillar and the relationship chapter. Open the comparison to see both readings and the rule behind each one. The 1900–2026 corpus covers **402,736 distinct Four Pillars combinations** and includes 13 Traditional Chinese life chapters per sample.
-
-The classical atlas evaluates 12 month frames and 16 special structures across the same grid. Each entry gives its rule, a matching chart, a near miss, and separate counts for birth inputs and distinct four-pillar combinations. You can combine a frame with a natal interaction or a Da Yun timing condition. [Browse the atlas](https://openfate-ai.github.io/bazi-engine/library/atlas/) · [Definitions and reproducibility](corpus/ATLAS.md)
-
-The [pattern index](corpus/PATTERNS.md) covers 556,164 representative birth times. At 75,159 of them, one pillar participates in both a six-combination and a clash. In 391,676 paired samples the two civil onset dates differ by at least 1,096 days. The browser and the dependency-free Node CLI use the same downloadable index. [Search the corpus](https://openfate-ai.github.io/bazi-engine/library/search/)
-
-The [online library](https://openfate-ai.github.io/bazi-engine/library/) opens all 13 chapters for any corpus sample. Select a second time to compare individual passages and their chart evidence. The [Da Yun exercise](https://openfate-ai.github.io/bazi-engine/library/practice.html) uses three charts with answers drawn from the same runtime. The chapters and exercises are in Traditional Chinese.
-
-| What would you like to do? | Start here |
-| --- | --- |
-| Build a charting app | [Run the JavaScript example below](#reproduce-the-example). The SDK calculates charts locally. |
-| Build a searchable reading library | [Download one birth year](#download-one-year) and join the records by birth ID. |
-| Connect an AI client | [Install the MCP server](https://github.com/openfate-ai/openfate-mcp#install). Its tools include chart calculation and reverse lookup. |
-| Learn how the interpretation works | [Compare two charts in the browser](https://openfate-ai.github.io/bazi-engine/compare/) and follow each rule back to its source. |
-
-To run the comparison page locally, clone this repository, run `npm ci` and `npm run build:pages` in its root, then run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`. Open `http://127.0.0.1:8000/compare/` in your browser.
 
 ## Reproduce the example
 
@@ -83,11 +85,17 @@ For October 18, 1991 at 08:30, the archive gives 辛未、戊戌、辛酉、壬�
 
 [![At 06:30 and 08:30 the month and day branches swap their clash and combination with the hour branch.](learn/relationship-map.png)](learn/interactions.md)
 
-The source index identifies the relevant scans or chapters in three classics. *Zi Ping Zhen Quan* provides examples for reading roots and competing branch relations. *Qiong Tong Bao Jian* includes two cases that differ only in their hour pillar. *San Ming Tong Hui* supplies examples for Ten Gods and the direction of luck cycles. The course places those readings beside modern worked charts. [Editions and page references](learn/sources.md) · [Classical and modern cases side by side](learn/schools.md)
+Alongside Ren’s commentary, the field guide cites three other classics. *Zi Ping Zhen Quan* provides examples for reading roots and competing branch relations. *Qiong Tong Bao Jian* includes two cases that differ only in their hour pillar. *San Ming Tong Hui* supplies examples for Ten Gods and the direction of luck cycles. The course places those readings beside modern worked charts. [Editions and page references](learn/sources.md) · [Classical and modern cases side by side](learn/schools.md)
 
 ## Offline corpus
 
 The frozen v2.1 corpus covers January 1, 1900 through November 22, 2026. Its 1,112,328 representative birth inputs contain **14,460,264 life chapters** in total, with five scenario questions per chapter. Inputs with the same four pillars can share natal reading text. Each input with a resolved luck-cycle onset has 90 midyear observations, for a total of **100,092,240 annual projections**. [Counts and checksums by year](https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/edition-manifest.json)
+
+The classical atlas evaluates 12 month frames and 16 special structures across the same grid. Each entry gives its rule, a matching chart, a near miss, and separate counts for birth inputs and distinct four-pillar combinations. You can combine a frame with a natal interaction or a Da Yun timing condition. [Browse the atlas](https://openfate-ai.github.io/bazi-engine/library/atlas/) · [Definitions and reproducibility](corpus/ATLAS.md)
+
+The [pattern index](corpus/PATTERNS.md) covers 556,164 representative birth times. At 75,159 of them, one pillar participates in both a six-combination and a clash. In 391,676 paired samples the two civil onset dates differ by at least 1,096 days. The browser and the dependency-free Node CLI use the same downloadable index. [Search the corpus](https://openfate-ai.github.io/bazi-engine/library/search/)
+
+The [online library](https://openfate-ai.github.io/bazi-engine/library/) opens all 13 chapters for any corpus sample. Select a second time to compare individual passages and their chart evidence. The [Da Yun exercise](https://openfate-ai.github.io/bazi-engine/library/practice.html) uses three charts with answers drawn from the same runtime. The chapters and exercises are in Traditional Chinese.
 
 Download the offline reader and a single year to explore a chart, or download the compressed volumes and reproduce the edition. The live SDK provides one relationship chapter. [Dataset guide](corpus/README.md) · [Offline reader](https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/reader.html) · [Year files](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0)
 
