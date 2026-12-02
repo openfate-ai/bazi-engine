@@ -1,8 +1,30 @@
-# OpenFate 八字引擎
+# OpenFate 子平八字引擎
 
-**111 萬筆八字排盤樣本，1,446 萬章生活解讀，超過 1 億筆流年推演。**
+**任鐵樵怎麼看自己的八字？** 他在《滴天髓闡微》裡並列兩張命盤，七個字相同，其中一張是他自己的。你可以讀他的原註，也可以用 OpenFate 重排這組四柱。
+
+開源 TypeScript 引擎，收錄 **111 萬筆排盤樣本、1,446 萬章生活解讀**與超過 1 億筆流年推演。想學月令取格，可以從沈孝瞻《子平真詮》的命例入門。想自己改判，可以下載樣本，用自己的規則重跑。[月令取格教材](learn/schools.md) · [28 個格局的公開判準](corpus/ATLAS.md)
 
 [**線上讀 13 章**](https://openfate-ai.github.io/bazi-engine/library/) · [28 個格局與命例](https://openfate-ai.github.io/bazi-engine/library/atlas/) · [按問題找盤](https://openfate-ai.github.io/bazi-engine/library/search/) · [雙盤對照](https://openfate-ai.github.io/bazi-engine/compare/) · [下載命盤庫](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0) · [命例教材](learn/README.md) · [English](README.en.md)
+
+<a id="one-character"></a>
+
+## 《一字之差》哪一張是任鐵樵的八字？
+
+| 《滴天髓闡微》〈官殺〉 | 年柱 | 月柱 | 日柱 | 時柱 |
+| --- | --- | --- | --- | --- |
+| 第一張 | 癸**丑** | 戊午 | 丙午 | 壬辰 |
+| 第二張 | 癸**巳** | 戊午 | 丙午 | 壬辰 |
+
+<details>
+<summary>看任鐵樵的答案</summary>
+
+第二張。任鐵樵在這張盤下寫道「此鐵樵自造」。他看的是年干癸與月干戊相合。第一張的丑是濕土，能蓄水，癸水還有根，所以他判戊癸合而不化。到了自己的盤，年支換成巳，火勢更旺，他便判為戊癸合而化火。[任鐵樵增註《滴天髓闡微》〈官殺〉「四曰合官留殺格」](https://zh.wikisource.org/zh-hant/滴天髓闡微#二十一、官杀)
+
+</details>
+
+現代命盤庫裡也找得到任鐵樵自記的四柱。1953 年 6 月 24 日和 2013 年 6 月 9 日，兩天都取上午 8 點半，固定東經 120°、UTC+8。換算真太陽時後，可以逐柱與原書核對。[打開 1953 年同盤](https://openfate-ai.github.io/bazi-engine/library/#id=1953-06-24T08%3A30%3A00%2B08%3A00%2Fmale) · [打開 2013 年同盤](https://openfate-ai.github.io/bazi-engine/library/#id=2013-06-09T08%3A30%3A00%2B08%3A00%2Fmale)
+
+## 換個時辰，解讀差在哪裡？
 
 <div>
 <a href="https://openfate-ai.github.io/bazi-engine/compare/"><picture>

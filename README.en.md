@@ -1,8 +1,30 @@
-# OpenFate Bazi Engine
+# OpenFate Bazi Engine (Four Pillars)
 
-**1.11 million chart samples, 14.46 million reading chapters and over 100 million annual projections.**
+**How did Ren Tieqiao read his own BaZi chart?** In his commentary on *Di Tian Sui* (《滴天髓闡微》), he set it beside a chart that differs by a single character. You can read his explanation and reproduce the same Four Pillars in the modern chart library.
+
+This open-source TypeScript engine comes with **1.11 million chart samples, 14.46 million reading chapters** and over 100 million annual projections. The atlas publishes the criteria for all 28 pattern categories. [Pattern rules and corpus counts](corpus/ATLAS.md)
 
 [**Browse the 13 chapters**](https://openfate-ai.github.io/bazi-engine/library/) · [28 classical pattern entries](https://openfate-ai.github.io/bazi-engine/library/atlas/) · [Search by chart pattern](https://openfate-ai.github.io/bazi-engine/library/search/) · [Compare two birth times](https://openfate-ai.github.io/bazi-engine/compare/) · [Download the corpus](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0) · [English field guide](learn/en.md) · [繁體中文](README.md)
+
+<a id="one-character"></a>
+
+## Which of these charts did Ren Tieqiao call his own?
+
+| Chart in Ren’s commentary | Year | Month | Day | Hour |
+| --- | --- | --- | --- | --- |
+| First | 癸**丑** | 戊午 | 丙午 | 壬辰 |
+| Second | 癸**巳** | 戊午 | 丙午 | 壬辰 |
+
+<details>
+<summary>Read Ren’s answer</summary>
+
+The second chart was his. Ren looked at the year stem 癸 (water) and the month stem 戊 (earth). In the first chart, he wrote, the damp earth of 丑 retained water, so the two stems combined without transforming. In his own chart, 巳 strengthened fire. There he read the same combination as transforming into fire. [Ren’s commentary, 官殺, under 四曰合官留殺格](https://zh.wikisource.org/zh-hant/滴天髓闡微#二十一、官杀)
+
+</details>
+
+Two dates in the modern corpus reproduce his Four Pillars. Both samples use 08:30 civil time at 120° east, UTC+8, with True Solar Time correction. [Open June 24, 1953](https://openfate-ai.github.io/bazi-engine/library/#id=1953-06-24T08%3A30%3A00%2B08%3A00%2Fmale) · [Open June 9, 2013](https://openfate-ai.github.io/bazi-engine/library/#id=2013-06-09T08%3A30%3A00%2B08%3A00%2Fmale)
+
+## How the birth hour changes a reading
 
 <div>
 <a href="https://openfate-ai.github.io/bazi-engine/compare/"><picture>

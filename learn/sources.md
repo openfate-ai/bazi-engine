@@ -4,6 +4,7 @@
 
 | 讀本 | 回到原文的位置 | 本課取用的例子 |
 | --- | --- | --- |
+| 任鐵樵增註《滴天髓闡微》維基文庫本 | 〈通神論·官殺〉下「四曰合官留殺格」，從癸丑年命例讀到「此鐵樵自造」。[原文](https://zh.wikisource.org/zh-hant/滴天髓闡微#二十一、官杀) | 兩造只差年支。任氏以丑能蓄水、巳助火勢，解釋年、月兩干戊癸相合的不同結果。[讀《一字之差》並重排兩張現代同盤](../README.md#one-character) |
 | 沈孝瞻《子平真詮》影印本 | 〈論十干得時不旺失時不弱〉，[PDF 第 21–23 頁](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=21) | 作者用季節與根氣相互參看，列舉丁逢未等例。用於[藏干與旺衰](roots.md)。 |
 | 同書 | 〈論刑沖會合解法〉，[PDF 第 23–25 頁](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=23) | 甲生酉月又見卯，添入其他地支會改變解法。用於[合沖並見](interactions.md)。 |
 | 同書 | 〈論雜氣如何取用〉，[PDF 第 41–42 頁](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=41) | 辰月透干、會支的幾種取法。用於[同盤兩種讀法](schools.md)。 |
@@ -11,7 +12,7 @@
 | 萬民英《三命通會》四庫本 | 卷五開篇，尋「甲見辛為正官」，[卷五原文](<https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B705>) | 甲日見庚、辛的兩種關係。用於[辨十神與位置](reading-pillars.md)。 |
 | 萬民英《三命通會》維基文庫分卷本 | 卷二[〈論大運〉](https://zh.wikisource.org/zh-hant/三命通會/卷二#论大运)、[〈論太歲〉](https://zh.wikisource.org/zh-hant/三命通會/卷二#论太岁) | 甲子陽男數至立春的例子；甲子年逢甲子運的例子。分別用於[起運](luck-direction.md)與[歲運](annual-reading.md)。 |
 
-《子平真詮》各段依影印頁核對。其餘兩書標示所採文字本，方便讀者指出版本差異。《窮通寶鑑》的九月依節令為戌月，查出生盤取引擎排出的月柱；公曆九月或農曆初一都不能直接代入。香港天文台按公曆日期列出的節氣可用來對照日期。[香港天文台公曆與農曆對照](https://www.hko.gov.hk/en/gts/time/conversion1_text.htm)
+《子平真詮》各段依影印頁核對。其餘各書標示所採文字本，方便讀者指出版本差異。《窮通寶鑑》的九月依節令為戌月，查出生盤取引擎排出的月柱。公曆九月或農曆初一都不能直接代入。香港天文台按公曆日期列出的節氣可用來對照日期。[香港天文台公曆與農曆對照](https://www.hko.gov.hk/en/gts/time/conversion1_text.htm)
 
 ## 核對與勘誤
 
