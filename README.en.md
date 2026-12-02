@@ -1,8 +1,8 @@
 # OpenFate Bazi Engine (Four Pillars)
 
-Calculate the Four Pillars in TypeScript. The open corpus contains **1.11 million chart samples** and **14.46 million reading chapters** in Traditional Chinese.
+Calculate the Four Pillars in TypeScript or open a chart in your browser. The public corpus contains **1.11 million chart records and 14.46 million reading chapters** in Traditional Chinese. Each passage points back to the chart features it uses.
 
-[**Read a chart**](https://openfate-ai.github.io/bazi-engine/library/) · [Explore 28 chart patterns](https://openfate-ai.github.io/bazi-engine/library/atlas/) · [Download the corpus](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0) · [繁體中文](README.md)
+[**Read a chart**][library] · [Explore 28 patterns][atlas] · [Download the corpus][release] · [繁體中文](README.md)
 
 <p><a id="one-character"></a><a id="which-of-these-charts-did-ren-tieqiao-call-his-own"></a>
 <picture>
@@ -23,25 +23,50 @@ Chart B. In his commentary on *Di Tian Sui* (《滴天髓闡微》), Ren looked 
 
 </details>
 
-Two dates in the modern corpus reproduce Ren’s Four Pillars. Both samples use 08:30 civil time at 120° east, UTC+8, with True Solar Time correction.
+Two modern dates reproduce the Four Pillars Ren recorded for himself. Both examples use 08:30 civil time at 120° east, UTC+8, with True Solar Time correction. [June 24, 1953][ren1953] · [June 9, 2013][ren2013]
 
-[Open the June 24, 1953 chart](https://openfate-ai.github.io/bazi-engine/library/#id=1953-06-24T08%3A30%3A00%2B08%3A00%2Fmale) · [Open the June 9, 2013 chart](https://openfate-ai.github.io/bazi-engine/library/#id=2013-06-09T08%3A30%3A00%2B08%3A00%2Fmale)
+<a id="contents"></a><a id="start-here"></a>
 
-## Start here
+**Contents**　[Classics and patterns](#guide) · [Worked readings](#readings) · [Chart archive](#archive) · [Developer guide](#developer) · [Corrections and licensing](#credits)
 
-- **Read a chart.** Enter a birth time, or compare two hours and see which rule selected each relationship reading. [Calculate your chart](https://openfate.ai/en/bazi-chart) · [Compare two charts](https://openfate-ai.github.io/bazi-engine/compare/)
-- **Study a classical case.** Start with hidden stems, then follow the same chart through two classical readings. [English field guide](learn/en.md) · [Sources and editions](learn/sources.md)
-- **Build with the engine.** Calculate the Four Pillars locally in JavaScript or connect the engine to Claude or Cursor. [SDK example](#reproduce-the-example) · [Install the MCP server](https://github.com/openfate-ai/openfate-mcp#install)
-- **Work with the data.** Download one birth year and join its charts, readings and annual observations by birth ID. [Download one year](#download-one-year) · [Search by chart pattern](https://openfate-ai.github.io/bazi-engine/library/search/)
+<a id="guide"></a><a id="learn-to-read-a-chart"></a>
+
+## Classics and chart patterns
+
+Shen Xiaozhan’s *Zi Ping Zhen Quan* (《子平真詮》) starts with the month branch. Find the Heavenly Stems hidden there, then look for the same characters among the visible year, month and hour stems. The field guide pairs the classical treatment with worked charts and gives page references for the passages it cites. [English field guide](learn/en.md) · [Editions and page references](learn/sources.md)
+
+### How one hidden stem changes a classification
+
+<picture>
+  <source media="(max-width: 700px)" srcset="learn/figures/hidden-stems-small.webp">
+  <img src="learn/figures/hidden-stems.webp" width="100%" alt="March 12, 1903. At 00:30 the 甲子 hour branch holds 癸 alone and the chart matches the rule. At 02:30 the 乙丑 hour branch holds 己, 癸 and 辛. The hidden 己 roots the Day Master.">
+</picture>
+
+In both charts for March 12, 1903, the first three pillars are 癸卯, 乙卯 and 己亥. At 00:30 the hour pillar is 甲子. Its branch 子 holds only 癸, and none of the four branches contains a peer or resource for the 己 Earth Day Master. At 02:30 the hour pillar becomes 乙丑. The stem 己 hidden in 丑 gives the Day Master a root. Both charts have four qualifying Officer or Seven Killings positions out of seven. Only the first passes the atlas rule for 從殺格.
+
+Of **556,164 birth time slots**, 19 meet this version of the rule, representing 14 distinct Four Pillars combinations. Each of the atlas’s **12 month categories and 16 special patterns** includes a rule, a matching chart and a near miss. You can also filter by branch relation or luck-cycle timing. [Compare the two charts][follow] · [Browse the atlas][atlas] · [Rules and reproducibility](corpus/ATLAS.md)
+
+- ***Zi Ping Zhen Quan* (《子平真詮》).** Which stems hidden in the month branch also appear above it? How does the text handle a branch that both combines and clashes? [Source pages](learn/sources.md)
+- ***Qiong Tong Bao Jian* (《窮通寶鑑》).** Two autumn Xin Metal charts differ only in their hour pillar. The book prints the hour first. Line up its cases with a modern chart. [Classical and modern examples](learn/schools.md)
+- ***San Ming Tong Hui* (《三命通會》).** A 甲 Wood day sees 辛 Metal as its Direct Officer. Where does 辛 appear in the January 1, 1900 chart if all four visible stems lack it? [Worked chart](learn/reading-pillars.md)
+- **Ren’s commentary on *Di Tian Sui* (《滴天髓闡微》).** Which difference between his two charts changed his reading of the same stem combination? [Revisit the opening case](#one-character)
+
+The seven lessons lead up to luck cycles and annual readings. Try an unseen chart before opening the answer. [Course in Traditional Chinese](learn/README.md) · [Three practice charts](learn/practice.md) · [Illustrated exercises](learn/reader-pilot/lessons.md)
+
+<a id="readings"></a><a id="how-the-birth-hour-changes-a-reading"></a>
+
+## What changes when the birth hour moves?
+
+On August 15, 1997, the first three pillars are 丁丑, 戊申 and 己丑. Both examples use the female input, 120° east, UTC+8, True Solar Time and the 23:00 day boundary. Moving the birth time from 08:30 to 12:30 changes the hour pillar and the question in the relationship chapter.
+
+**08:30 · 戊辰.** The day and hour branches, 丑 and 辰, form a destruction (相破). Two people agreed to take turns buying groceries. The weekend comes and the fridge is empty. Where did the handoff break down?
+
+**12:30 · 庚午.** The day and hour branches, 丑 and 午, form a harm (相害). Someone bought the groceries and also invited friends to dinner. Which part of the decision did the other person want to make for themselves?
+
+OpenFate wrote these scenarios for the selected rules. Open the evidence beneath either passage to see the branches and their relationship. [Compare the full readings][compare] · [Calculate your chart][chart] · [Reading rule](src/readings/relationship.ts)
 
 <details>
-<summary>Run the comparison on your own computer</summary>
-
-To run the comparison page locally, clone this repository, run `npm ci` and `npm run build:pages` in its root, then run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`. Open `http://127.0.0.1:8000/compare/` in your browser.
-
-</details>
-
-## How the birth hour changes a reading
+<summary>See the pillars and the comparison reader for 1997</summary>
 
 <div>
 <a href="https://openfate-ai.github.io/bazi-engine/compare/"><picture>
@@ -50,13 +75,126 @@ To run the comparison page locally, clone this repository, run `npm ci` and `npm
 </picture></a>
 </div>
 
-On August 15, 1997, changing the birth time from 08:30 to 12:30 changes the hour pillar and the relationship chapter. Open the comparison to see both readings and the rule behind each one. The 1900–2026 corpus covers **402,736 distinct Four Pillars combinations** and includes 13 Traditional Chinese life chapters per sample.
+[![Comparison reader showing both relationship chapters and their chart evidence.](learn/relationship-comparison.webp)](https://openfate-ai.github.io/bazi-engine/compare/)
 
-## Reproduce the example
+</details>
+
+### Two charts with a clash and a combination
+
+<picture>
+  <source media="(max-width: 700px)" srcset="learn/figures/branch-pairs-small.webp">
+  <img src="learn/figures/branch-pairs.webp" width="100%" alt="October 18, 1991. At 06:30 the hour 卯 combines with the month 戌 and clashes with the day 酉. At 08:30 the hour 辰 clashes with the month and combines with the day.">
+</picture>
+
+In the October 18, 1991 examples, the 06:30 hour branch 卯 combines with the month 戌 and clashes with the day 酉. At 08:30, the hour branch 辰 clashes with the month and combines with the day. The branch names are enough to spot each pair. Their positions tell you which part of the chart it involves. [Original diagram](learn/relationship-map.png) · [Worked lesson](learn/interactions.md) · [Compare the career chapters][career-reader]
+
+The online reader keeps the chapter and comparison hour in the URL. The chapters and exercises are in Traditional Chinese. [Full career readings](learn/career-readings.md) · [Six pairs of sample readings](learn/reader-pilot/readings.md)
+
+<a id="one-set-of-pillars-two-different-luck-cycles"></a>
+
+### The same pillars, nearly four years between onset dates
+
+Both 08:30 records for that date resolve to 08:44:40 True Solar Time and the pillars 辛未, 戊戌, 辛酉 and 壬辰. Change the sex input used by the traditional direction rule and the calculation counts from the birth instant toward a different solar term.
+
+| Direction input | Term used | First cycle and onset (UTC+8) |
+| --- | --- | --- |
+| Female | Forward to Start of Winter (立冬) | 己亥, October 6, 1998 |
+| Male | Back to Cold Dew (寒露) | 丁酉, November 14, 1994 |
+
+On July 1, 2026, both records have the annual pillar 丙午. The female record is in the 辛丑 cycle, the male record in 甲午. Keep the full birth ID when joining records to distinguish the two timelines. [Worked timings](learn/luck-direction.md) · [Annual comparison](learn/annual-reading.md) · [Luck-cycle exercise][practice]
+
+<a id="archive"></a><a id="offline-corpus"></a>
+
+## The open chart archive
+
+<picture>
+  <source media="(max-width: 700px)" srcset="learn/figures/sampling-small.webp">
+  <img src="learn/figures/sampling.webp" width="100%" alt="Corpus v2.1.0. Sampling 12 times a day from 00:30 to 22:30 across 46,347 days gives 556,164 time slots. Two direction inputs per slot give 1,112,328 chart records.">
+</picture>
+
+The frozen edition covers **January 1, 1900 through November 22, 2026**. It samples 12 times a day, from 00:30 to 22:30, at UTC+8, 120° east, with no daylight saving time. Each time has two sex inputs for luck-cycle direction. The **1,112,328 records** contain **402,736 distinct Four Pillars combinations**. [Dataset guide](corpus/README.md)
+
+Every record has 13 life chapters with five scenario questions each. The **14,460,264 chapters** can share natal text across equivalent charts. Each resolved onset has 90 midyear observations, for a total of **100,092,240 annual projections**. [Read a complete record](corpus/examples/1991-10-18T08-30-female.md) · [Counts and checksums by year][manifest]
+
+### Find a chart by its features
+
+The browser and the dependency-free Node CLI use the same index. At **75,159 time slots** a pillar both combines and clashes. In **391,676 pairs** the two onset dates differ by at least 1,096 days. **96 slots (192 records)** meet the solar-term boundary condition. The three groups can overlap. [Search the corpus][search] · [Index definitions](corpus/PATTERNS.md)
+
+[Two career chapters][career-case] · [Two onset dates][luck-case] · [Forty seconds past a solar term][boundary-case]
+
+<a id="download-year"></a><a id="download-one-year"></a>
+
+### Download one year in about 4.8 MB
+
+Open the [offline reader][offline] (242 KB) and load the [1991 chart file][year1991] (4.57 MB). Select October 18, 08:30, female. The reader shows 辛未, 戊戌, 辛酉 and 壬辰. To download both files from a terminal, run the command below.
+
+```sh
+gh release download corpus-v2.1.0 --repo openfate-ai/bazi-engine \
+  --pattern reader.html --pattern 1991.jsonl.gz --dir openfate-1991
+```
+
+The same year’s [life chapters][book1991] are 4.80 MB. Its [annual observations][annual1991] are 8.87 MB. Join the JSON Lines records on their birth ID. [Files for all years][release]
+
+| Full archive | Size | Contents |
+| --- | ---: | --- |
+| [Core][core] | 590 MB | Chart fields, tags, 13 technical readings, offline reader and lookup tools |
+| [Books][books] | 616 MB | The 13 life chapters with their scenarios, selection conditions and evidence |
+| [Yearbooks][years] | 1.12 GB | Midyear observations with annual pillars and chart references |
+
+The archives extract to the same directory. Sizes use decimal units.
+
+<details>
+<summary>Read a record by birth ID with Python</summary>
+
+Run this in the folder containing <code>1991.jsonl.gz</code>. It uses the Python 3 standard library.
+
+```python
+import gzip
+import json
+
+birth_id = "1991-10-18T08:30:00+08:00/female"
+with gzip.open("1991.jsonl.gz", "rt", encoding="utf-8") as rows:
+    chart = next(row for row in map(json.loads, rows) if row["id"] == birth_id)
+
+print(chart["fourPillars"])         # 辛未 戊戌 辛酉 壬辰
+print(chart["daYun"]["startDate"])  # 1998-10-06 11:30:00
+print(chart["readings"]["work"]["evidence"])
+```
+
+For model evaluation, group records by Four Pillars combination before splitting the dataset to keep shared natal text in the same split. [Lookup tool](corpus/lookup.py) · [Fields and reproduction instructions](corpus/README.md)
+
+</details>
+
+<a id="what-the-release-verifies"></a>
+
+<details>
+<summary>Check text volume, calendar conversion and timing boundaries</summary>
+
+| Measure | Published result |
+| --- | --- |
+| Reading length | Across 308 sampled records, the 13 chapters had a median of 10,834 Han characters per record, ranging from 10,098 to 11,377. The full edition counts 72,301,320 scenario questions across records. [Sample IDs and counts][manifest] · [Counting script](corpus/audit-volume.mjs) |
+| Lunar calendar | On all 46,347 dates, the 12:30 sample matched the reference lunar year, month, day and leap-month flag. The audit used Purple Mountain Observatory data for 1900 and Hong Kong Observatory tables from 1901. [Calendar audit][calendar] |
+| Timing boundaries | For 192 records, the birth instant and the solar-time chart fall on opposite sides of a term boundary. Their natal chapters are present and their annual lists are empty. [The 1932 example](learn/solar-term.md) |
+| Hour-sensitive openings | Of 132 adjacent-hour pairs in the published comparison, 74 selected different opening career advice in v2.1.0. [Opening comparison][openings] · [Reader feedback and study method](learn/reader-pilot/README.md) |
+
+</details>
+
+<a id="developer"></a><a id="reproduce-the-example"></a>
+
+## Developer guide
+
+Calculate a chart locally and retrieve its relationship chapter, rule ID and evidence. The live reading is in Traditional Chinese and runs without an API key. [npm package][npm] · [SDK checks][ci] · [Install the MCP server for Claude or Cursor][mcp-install]
 
 ```sh
 npm install @openfate/bazi-engine@^2.1.0
 ```
+
+<picture>
+  <source media="(max-width: 700px)" srcset="learn/figures/rule-trace-small.webp">
+  <img src="learn/figures/rule-trace.webp" width="100%" alt="August 15, 1997 at 08:30. The destruction rule is day-hour-destruction. Its evidence reference /interactions/1/id has the value DESTRUCTION:day:丑|hour:辰.">
+</picture>
+
+For the 08:30 chart, the SDK returns `day-hour-destruction`. Its evidence points to `/interactions/1/id` in the supplied chart, with the value `DESTRUCTION:day:丑|hour:辰`. At 12:30 the selected rule changes to `day-hour-harm`. This example prints both receipts.
 
 ```js
 const { calculateBaziChart, readBaziRelationship } = require('@openfate/bazi-engine');
@@ -73,70 +211,53 @@ for (const hour of [8, 12]) {
 }
 ```
 
-At 08:30 the hour pillar is 戊辰. The day and hour branches form 丑辰相破, so the chapter asks where an agreed handoff broke down. At 12:30 the hour pillar is 庚午. The branches now form 丑午相害, and the chapter asks which decision the other person wanted to make themselves. Each evidence entry includes a JSON Pointer and its value in the supplied chart. The scenarios illustrate the editorial rule. [Rule source](src/readings/relationship.ts) · [Regression cases](tests/relationship-reading.test.ts)
+The live SDK defaults to a midnight day boundary and the legacy onset calculation. Keep both explicit settings in this example to reproduce the two readings. [Selection rule](src/readings/relationship.ts) · [Regression charts](tests/relationship-reading.test.ts)
 
-## Learn to read a chart
+### Choose a version
 
-The field guide starts with hidden stems and uses diagrams to show how the same hour branch can combine with the month and clash with the day. Work through seven lessons, compare the classical sources, then try three unseen charts. [English field guide](learn/en.md) · [Classical sources](learn/sources.md) · [Practice charts](learn/practice.md)
-
-### One set of pillars, two different luck cycles
-
-For October 18, 1991 at 08:30, the archive gives 辛未、戊戌、辛酉、壬辰 for both sex inputs used by the traditional direction rule. The female input moves forward from the birth instant to the Start of Winter (立冬). Its first cycle is 己亥, starting October 6, 1998. The male input looks back to Cold Dew (寒露). Its first cycle is 丁酉, starting November 14, 1994. Keep the birth ID when joining records so you can tell the timelines apart. [Worked timings](learn/luck-direction.md) · [2026 annual comparison](learn/annual-reading.md)
-
-[![At 06:30 and 08:30 the month and day branches swap their clash and combination with the hour branch.](learn/relationship-map.png)](learn/interactions.md)
-
-Alongside Ren’s commentary, the field guide cites three other classics. *Zi Ping Zhen Quan* provides examples for reading roots and competing branch relations. *Qiong Tong Bao Jian* includes two cases that differ only in their hour pillar. *San Ming Tong Hui* supplies examples for Ten Gods and the direction of luck cycles. The course places those readings beside modern worked charts. [Editions and page references](learn/sources.md) · [Classical and modern cases side by side](learn/schools.md)
-
-## Offline corpus
-
-The frozen v2.1 corpus covers January 1, 1900 through November 22, 2026. Its 1,112,328 representative birth inputs contain **14,460,264 life chapters** in total, with five scenario questions per chapter. Inputs with the same four pillars can share natal reading text. Each input with a resolved luck-cycle onset has 90 midyear observations, for a total of **100,092,240 annual projections**. [Counts and checksums by year](https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/edition-manifest.json)
-
-The classical atlas evaluates 12 month frames and 16 special structures across the same grid. Each entry gives its rule, a matching chart, a near miss, and separate counts for birth inputs and distinct four-pillar combinations. You can combine a frame with a natal interaction or a Da Yun timing condition. [Browse the atlas](https://openfate-ai.github.io/bazi-engine/library/atlas/) · [Definitions and reproducibility](corpus/ATLAS.md)
-
-The [pattern index](corpus/PATTERNS.md) covers 556,164 representative birth times. At 75,159 of them, one pillar participates in both a six-combination and a clash. In 391,676 paired samples the two civil onset dates differ by at least 1,096 days. The browser and the dependency-free Node CLI use the same downloadable index. [Search the corpus](https://openfate-ai.github.io/bazi-engine/library/search/)
-
-The [online library](https://openfate-ai.github.io/bazi-engine/library/) opens all 13 chapters for any corpus sample. Select a second time to compare individual passages and their chart evidence. The [Da Yun exercise](https://openfate-ai.github.io/bazi-engine/library/practice.html) uses three charts with answers drawn from the same runtime. The chapters and exercises are in Traditional Chinese.
-
-Download the offline reader and a single year to explore a chart, or download the compressed volumes and reproduce the edition. The live SDK provides one relationship chapter. [Dataset guide](corpus/README.md) · [Offline reader](https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/reader.html) · [Year files](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0)
-
-### Download one year
-
-The offline reader (242 KB) and the 1991 chart file (4.57 MB) are enough to open the example. In the reader, load the compressed year file and select October 18, 08:30, female. All sizes here use decimal units.
-
-```sh
-gh release download corpus-v2.1.0 --repo openfate-ai/bazi-engine \
-  --pattern reader.html --pattern 1991.jsonl.gz --dir openfate-1991
-```
-
-For machine-readable full text, the same year's [life chapters](https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/1991.book.jsonl.zst) are 4.80 MB and its [annual observations](https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/1991.yearbook.jsonl.zst) are 8.87 MB. The all-year archives are [590 MB for core chart data](https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/OpenFate-Bazi-Corpus-1900-2026-11-22-v2.1.0-core.tar), [616 MB for books](https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/OpenFate-Bazi-Corpus-1900-2026-11-22-v2.1.0-books.tar) and [1.12 GB for yearbooks](https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/OpenFate-Bazi-Corpus-1900-2026-11-22-v2.1.0-yearbooks.tar).
-
-Run this from the folder containing `1991.jsonl.gz` with Python 3. You can join the result to the book or yearbook JSON Lines record using the same ID.
-
-```python
-import gzip
-import json
-
-birth_id = "1991-10-18T08:30:00+08:00/female"
-with gzip.open("1991.jsonl.gz", "rt", encoding="utf-8") as rows:
-    chart = next(row for row in map(json.loads, rows) if row["id"] == birth_id)
-
-print(chart["fourPillars"])         # 辛未 戊戌 辛酉 壬辰
-print(chart["daYun"]["startDate"])  # 1998-10-06 11:30:00
-print(chart["readings"]["work"]["evidence"])
-```
-
-### What the release verifies
-
-| Measure | Result |
+| Task | Entry point |
 | --- | --- |
-| Text length | Across 308 sampled records, the 13 life chapters had a median of 10,834 Han characters per record, with a range of 10,098 to 11,377. [Sample IDs and counts](https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/edition-manifest.json) |
-| Calendar conversion | On all 46,347 dates, the 12:30 sample matched the reference lunar year, month, day and leap-month flag. [Calendar audit](https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/calendar-reference.json) |
-| Timing boundaries | For 192 inputs, the birth instant and the solar-time chart disagree at a term boundary. The edition keeps their natal chapters and leaves the annual list empty. [A 1932 example](learn/solar-term.md) |
-| Hour-sensitive text | Among 132 adjacent-hour pairs in the published comparison, 74 pairs selected different career opening advice in edition 2.1.0. [Comparison data](https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/opening-comparison.json) |
+| Calculate from a civil birth time and location | [SDK v2.2.0][sdk-rel] supports IANA time zones and explicit numeric offsets. The second-resolution onset includes the instants, direction and rounding policy. |
+| Reproduce the published 13 chapters | [Corpus v2.1.0][release] pins its chart dependency at SDK 2.0.0. SDK 2.2.0 includes that pinned corpus runtime in `dist/corpus.mjs`. |
+| Read a chart from an AI client | [OpenFate MCP][mcp] exposes the live engine and relationship chapter with rule IDs and evidence. |
 
-The corpus freezes its chart dependency at SDK 2.0.0. Use the tagged edition to reproduce the published readings. SDK 2.2.0 includes the pinned corpus runtime in `dist/corpus.mjs` and also offers a live relationship chapter with its own rules version. Its [selection rules](src/readings/relationship.ts), the [published chapter openings](corpus/chapter-openings.mjs) and the [annual generator](corpus/yearbook.mjs) can each be inspected separately.
+<details>
+<summary>Read a published career chapter in JavaScript</summary>
 
-## Lunar Calendar Input
+Supply the complete birth ID from the archive.
+
+```js
+import { readCorpusChapter } from '@openfate/bazi-engine/dist/corpus.mjs';
+const { chart, chapter } = readCorpusChapter('1991-10-18T08:30:00+08:00/female', 'work');
+console.log(chart.fourPillars, chapter.parts[0].text, chapter.parts[0].ref);
+```
+
+</details>
+
+### API reference
+
+<a id="calculatebazichartinput-baziinput-bazichart"></a>
+
+**`calculateBaziChart(input: BaziInput): BaziChart`** returns the pillars, their calendar context and the policies applied to the calculation.
+
+| Chart field | What it contains |
+| --- | --- |
+| `pillars`, `dayMaster` | Year, month, day and hour. Each pillar retains stem, branch and element, plus Ten Gods, hidden stems, Na Yin, Xun, void branches and growth stage. The Day Master includes element, polarity and pinyin. |
+| `daYun`, `interactions` | Nine major luck cycles with start year, age and versioned timing. Raw branch relations preserve every pillar occurrence. |
+| `solarTimeInfo`, `calendar`, `metadata` | True Solar Time details (null if disabled), civil and calculation dates, lunar date, zodiac, timezone, DST and day boundary. |
+
+<a id="readbazirelationshipchart-relationshipreading"></a>
+
+**`readBaziRelationship(chart): RelationshipReading`** returns the title, body, practice, rule ID, rules version and evidence. Read `otherRelations` for coexisting day–hour relations. With no birth hour, the hour pillar stays null and the result has `status: 'unknown-hour'`.
+
+<a id="generatepillarsfromsolar-pillarresult"></a>
+
+**`generatePillarsFromSolar(...): PillarResult`** generates pillars after you have applied your own time correction. [SDK entry point](src/index.ts) · [Pillar calculations](src/core/pillars.ts)
+
+<a id="lunar-calendar-input"></a>
+
+<details>
+<summary>Lunar calendar input</summary>
 
 ```typescript
 const chart = calculateBaziChart({
@@ -147,7 +268,12 @@ const chart = calculateBaziChart({
 // Automatically converts to Solar 1998-12-13 before calculating
 ```
 
-## Configuration
+</details>
+
+<a id="configuration"></a>
+
+<details>
+<summary>True Solar Time, historical offsets and day boundaries</summary>
 
 ```typescript
 calculateBaziChart({
@@ -161,18 +287,16 @@ calculateBaziChart({
 });
 ```
 
-When `timezoneId` is present and either `timezone` or `dstOffset` is omitted, the
-IANA zone determines the historical standard offset and DST adjustment. An explicit
-numeric `timezone` + `dstOffset` pair remains authoritative. The resolved DST value is
-returned in `metadata.dstOffset` when an hour is supplied, including when True Solar
-Time is disabled.
+If a `timezoneId` is present and either numeric offset is omitted, the IANA zone determines the historical standard offset and DST adjustment. A complete numeric `timezone` and `dstOffset` pair takes precedence. With a birth hour, `metadata.dstOffset` reports the resolved DST value even when True Solar Time is disabled.
 
-### Versioned Da Yun onset
+</details>
 
-`LEGACY_SHICHEN_V1` remains the default, so upgrading does not silently move existing
-cycle dates. Set `daYunTimingVersion: 'DAYUN_SECOND_V2'` to measure the physical interval
-between the birth instant and the applicable Jie boundary, then apply the declared
-three-days-per-year conversion at second resolution.
+<a id="versioned-da-yun-onset"></a>
+
+<details>
+<summary>Da Yun onset and the timing receipt</summary>
+
+`LEGACY_SHICHEN_V1` is the default. Choose `DAYUN_SECOND_V2` to measure the physical interval from birth to the applicable Jie boundary. It converts three days to one year at second resolution.
 
 ```typescript
 const chart = calculateBaziChart({
@@ -186,36 +310,16 @@ console.log(chart.daYun.startDate); // 2010-03-23 19:14:00
 console.log(chart.daYun.timing);    // birth/Jie UTC instants, interval, policy, rounding
 ```
 
-V2 rejects ambiguous or nonexistent IANA wall times instead of choosing one silently.
-If the birth time, timezone, or Jie lookup is unavailable, the existing legacy scalar
-fields remain for compatibility and `daYun.timing` returns `status: 'UNAVAILABLE'`, a
-reason, and `fallbackVersion: 'LEGACY_SHICHEN_V1'`. Callers that require V2 must check
-the receipt before presenting an exact onset. IANA resolution is explicitly labeled
-`HOST_INTL`; pass a complete numeric `timezone` + `dstOffset` pair when a frozen offset
-is required.
+V2 rejects ambiguous or nonexistent IANA wall times. If the birth time, timezone or Jie lookup is unavailable, the legacy scalar fields remain available and `daYun.timing` gives `status: 'UNAVAILABLE'`, a reason and `fallbackVersion: 'LEGACY_SHICHEN_V1'`. Check that receipt before reporting an exact onset. IANA resolution is labeled `HOST_INTL`. For a frozen offset, supply the complete numeric pair. [Onset calculation](src/core/dayun-timing.ts)
 
-## API Reference
+</details>
 
-### `readBaziRelationship(chart): RelationshipReading`
+<a id="detectinteractionsnatal-annualbranchorcontext-branchinteraction"></a>
 
-Returns the selected chapter's title, body, practice, rule ID, rules version and evidence. Read `otherRelations` for coexisting day–hour relations. When the hour is missing, `status` is `unknown-hour` and the hour pillar stays null.
+<details>
+<summary>detectInteractions, coexisting relations and v2 migration</summary>
 
-
-### `calculateBaziChart(input: BaziInput): BaziChart`
-Main entry point. Returns a `BaziChart` with:
-- `pillars` — Four Pillars (year, month, day, hour)
-- `dayMaster` — Day Master stem with element, polarity, pinyin
-- `daYun` — 9 Major Luck Cycles with start year/age and versioned timing provenance
-- `interactions` — Raw branch relationships (8 types), preserving every pillar occurrence
-- `solarTimeInfo` — True Solar Time details (or null if disabled)
-- `calendar` — Civil solar input, calculation solar time, converted lunar date, and zodiac
-- `metadata` — Applied True Solar Time, timezone, DST, and day-boundary policy
-
-Each pillar preserves the simple `stem`, `branch`, and `element` fields and also includes Ten Gods, hidden stems, Na Yin, Xun, void branches, and growth stage.
-
-### `detectInteractions(natal, annualBranchOrContext?): BranchInteraction[]`
-
-Detect raw relationships in natal branches, optionally adding an annual branch (太岁), a Da Yun branch, or both. The original annual-string argument remains supported. Omit `hour` or pass an empty string when the time is unknown; no hour is invented. Empty branch slots are omitted; invalid non-empty values throw `RangeError`.
+**`detectInteractions(natal, annualBranchOrContext?): BranchInteraction[]`** accepts natal branches and optional Da Yun or annual (太歲) branches. The original annual-string argument still works. For an unknown birth time, omit the hour or pass an empty string. Empty slots drop out. Invalid non-empty branches throw `RangeError`.
 
 ```typescript
 const relationships = detectInteractions(
@@ -225,30 +329,69 @@ const relationships = detectInteractions(
 // Three distinct 寅申 clashes: year/month, month/day, month/dayun.
 ```
 
-- Every distinct pair and full-group embedding is retained. Three 午 occurrences produce three self-punishment pairs; four produce six. They are separate structural occurrences, **not** independent penalties to sum.
-- Types: `CLASH`, `COMBINATION_2`, `COMBINATION_HALF`, `TRINE`, `DIRECTIONAL`, `PUNISHMENT`, `DESTRUCTION`, `HARM`.
-- `COMBINATION_HALF` uses the eight king-node pairs: 申子、子辰、寅午、午戌、亥卯、卯未、巳酉、酉丑. Endpoint-only pairs such as 申辰 are not half trines in this profile. Half relationships remain present when the full trine also exists; consumers must not count both as independent energy effects.
-- The existing punishment policy is preserved: 寅巳申 and 丑戌未 require all three branches; 子卯 and the 辰、午、酉、亥 self-punishments use distinct pairs. This release does not add partial three-punishment school variants.
-- `branches[i]` always belongs to `pillars[i]`, ordered `year`, `month`, `day`, `hour`, `dayun`, `annual`. `id` is the type followed by those occurrence identities, for example `CLASH:year:申|month:寅`. Output order is deterministic: the type order listed above, then occurrence role order. Object property insertion order has no effect.
-- Combinations carry `transformationStatus: 'NOT_EVALUATED'`; other types carry `'NOT_APPLICABLE'`. Branch presence alone cannot establish transformation or resolve a competing clash. No weight, score, energy delta, strength, or pattern verdict is returned.
-- `targetElement` is only the affinity of half/full trines and directional groups, **not** proven transformation. Half trines and 六合 have no `resultElement`. Full trines/directional groups retain `resultElement` as a legacy affinity alias; it is not confirmation of transformation.
+- All distinct pairs and full groups are retained. Three 午 occurrences produce three self-punishment pairs, four produce six. These counts identify occurrences and carry no independent penalty weights.
+- The eight types are `CLASH`, `COMBINATION_2`, `COMBINATION_HALF`, `TRINE`, `DIRECTIONAL`, `PUNISHMENT`, `DESTRUCTION` and `HARM`.
+- Half trines require the central branch. The eight pairs are 申子、子辰、寅午、午戌、亥卯、卯未、巳酉、酉丑. The endpoints 申辰 alone do not qualify. Half trines remain visible alongside a full trine. Count their overlap only once when applying your own model.
+- The three-branch punishments 寅巳申 and 丑戌未 require all three branches. 子卯 and the 辰、午、酉、亥 self-punishments use distinct pairs. This profile covers full three-branch groups.
+- Each `branches[i]` belongs to `pillars[i]`. Roles follow `year`, `month`, `day`, `hour`, `dayun`, `annual`. IDs include type and occurrence, for example `CLASH:year:申|month:寅`. Results sort by type, then role order, independently of input property order.
+- Combinations have `transformationStatus: 'NOT_EVALUATED'`. Other types receive `'NOT_APPLICABLE'`. Half and full trines and directional groups expose elemental affinity in `targetElement`. Full trines and directional groups also retain the legacy `resultElement` alias. Half trines and 六合 omit `resultElement`. These fields record affinity only. The branch detector leaves strength, weights, transformation, classical pattern judgments and life outcomes to the caller.
 
-Migration: review consumers that assumed one result per branch-name pair, fixed array order, exhaustive switches on seven types, or automatic 六合 transformation. Store by stable `id`, not just branch names. Keep raw relationships separate from any settled/scored chart model; adding more raw occurrences must not automatically multiply its weights. This package's branch detector does not decide whether a chart forms a classical pattern or predict life outcomes.
+Version 2 requires `id` and `transformationStatus`, types `pillars` as a role union, adds an `InteractionType` member and removes the former 六合 `resultElement`. For a v1 consumer, review exhaustive switches and any assumption of one result per pair or a fixed array position. Store by stable ID, and account for overlapping occurrences before assigning weights. [Branch relation implementation](src/core/interactions.ts)
 
-**Version 2 migration:** version 2 changes the public contract: `id` and
-`transformationStatus` are required, `pillars` uses a role union, `InteractionType`
-has a new member, and 六合 no longer exposes `resultElement`. It is not a drop-in
-upgrade from version 1. Review interaction consumers before adopting version 2,
-store relationships by stable `id`, and keep raw occurrences separate from any
-settled or scored chart model.
+</details>
 
-### `generatePillarsFromSolar(...): PillarResult`
-Low-level pillar generator — use when you've already handled time correction yourself.
+The corpus has separate sources for its [chapter openings](corpus/chapter-openings.mjs), [work scenarios](corpus/cases-work.mjs) and [annual observations](corpus/yearbook.mjs). Join passages to their chart references using the full birth ID.
 
-## Contributing
+<details>
+<summary>Run the comparison on your own computer</summary>
 
-From a checkout, run `npm ci`, `npm test`, `npm run build`, and `npm run build:pages`. For a reading rule change, add a chart that should select the new rule and one that should retain its existing advice. Update the reading rules version. For calendar discrepancies, include the civil input, timezone, longitude, day boundary and Da Yun timing version. [Tests](tests) · [Issues](https://github.com/openfate-ai/bazi-engine/issues)
+To run the comparison page locally, clone this repository, run `npm ci` and `npm run build:pages` in its root, then run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`. Open `http://127.0.0.1:8000/compare/` in your browser.
 
-## License
+</details>
 
-The engine is distributed under MIT. The corpus data and its original readings use CC BY 4.0. [Code license](LICENSE) · [Dataset license and attribution](corpus/DATASET-LICENSE.md)
+<a id="credits"></a><a id="contributing"></a>
+
+## Corrections and licensing
+
+A reading rule change should include a chart that selects the new rule and a second chart that keeps its original advice. Update the rules version. From the project root, run `npm ci`, `npm test`, `npm run build` and `npm run build:pages`. [Tests](tests) · [Reading rules](src/readings/relationship.ts)
+
+For a calendar discrepancy, include the civil input, timezone, longitude, day boundary and Da Yun timing version. For a source correction, name the lesson, edition and page. If two editions differ, include both passages. [Report an issue][issues] · [Course corrections][course-issue] · [Editable figures](learn/figures/plates.html)
+
+<a id="license"></a>
+
+The code is available under [MIT](LICENSE). The chart data and original readings use [CC BY 4.0][cc], which permits commercial reuse and adaptation. Credit OpenFate, link to the source and license, and identify any changes. [Dataset attribution](corpus/DATASET-LICENSE.md)
+
+[Back to contents](#contents) · [Read a chart][library] · [繁體中文](README.md)
+
+[library]: https://openfate-ai.github.io/bazi-engine/library/
+[atlas]: https://openfate-ai.github.io/bazi-engine/library/atlas/
+[release]: https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0
+[ren1953]: https://openfate-ai.github.io/bazi-engine/library/#id=1953-06-24T08%3A30%3A00%2B08%3A00%2Fmale
+[ren2013]: https://openfate-ai.github.io/bazi-engine/library/#id=2013-06-09T08%3A30%3A00%2B08%3A00%2Fmale
+[follow]: https://openfate-ai.github.io/bazi-engine/library/atlas/follow-power/
+[compare]: https://openfate-ai.github.io/bazi-engine/compare/
+[career-reader]: https://openfate-ai.github.io/bazi-engine/library/#id=1991-10-18T08%3A30%3A00%2B08%3A00%2Ffemale&chapter=work&other=06
+[practice]: https://openfate-ai.github.io/bazi-engine/library/practice.html
+[manifest]: https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/edition-manifest.json
+[calendar]: https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/calendar-reference.json
+[openings]: https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/opening-comparison.json
+[search]: https://openfate-ai.github.io/bazi-engine/library/search/
+[career-case]: https://openfate-ai.github.io/bazi-engine/library/search/cases/career-hour/
+[luck-case]: https://openfate-ai.github.io/bazi-engine/library/search/cases/luck-gap/
+[boundary-case]: https://openfate-ai.github.io/bazi-engine/library/search/cases/solar-boundary/
+[offline]: https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/reader.html
+[year1991]: https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/1991.jsonl.gz
+[book1991]: https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/1991.book.jsonl.zst
+[annual1991]: https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/1991.yearbook.jsonl.zst
+[core]: https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/OpenFate-Bazi-Corpus-1900-2026-11-22-v2.1.0-core.tar
+[books]: https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/OpenFate-Bazi-Corpus-1900-2026-11-22-v2.1.0-books.tar
+[years]: https://github.com/openfate-ai/bazi-engine/releases/download/corpus-v2.1.0/OpenFate-Bazi-Corpus-1900-2026-11-22-v2.1.0-yearbooks.tar
+[sdk-rel]: https://github.com/openfate-ai/bazi-engine/releases/tag/v2.2.0
+[npm]: https://www.npmjs.com/package/@openfate/bazi-engine
+[ci]: https://github.com/openfate-ai/bazi-engine/actions/workflows/ci.yml
+[mcp]: https://github.com/openfate-ai/openfate-mcp
+[mcp-install]: https://github.com/openfate-ai/openfate-mcp#install
+[issues]: https://github.com/openfate-ai/bazi-engine/issues
+[course-issue]: https://github.com/openfate-ai/bazi-engine/issues/new?template=reading-course-review.yml
+[cc]: https://creativecommons.org/licenses/by/4.0/
+[chart]: https://openfate.ai/en/bazi-chart

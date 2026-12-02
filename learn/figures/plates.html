@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenFate 八字讀盤圖版 · Bazi figures</title>
+  <style>
+    :root {
+      --ink: #18372f;
+      --paper: #f5f1e6;
+      --muted: #515e53;
+      --rule: #c0bba9;
+      --red: #933f2d;
+      --song: "Songti TC", "Noto Serif CJK TC", "Source Han Serif TC", serif;
+      --book: Baskerville, "Iowan Old Style", Georgia, serif;
+      --sans: "Helvetica Neue", "PingFang TC", sans-serif;
+      --mono: Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e1ded5; color: var(--ink); font-family: var(--sans); }
+    main { width: min(100%, 850px); margin: 0 auto; display: grid; gap: 24px; }
+    figure { min-width: 0; margin: 0; background: var(--paper); padding: 27px 35px 28px; }
+    h2, p, dl, dd { margin: 0; }
+    figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+    h2 { font: 700 27px/1.2 var(--song); letter-spacing: .04em; }
+    h2 i { margin-left: 9px; font: italic 22px/1.15 var(--book); letter-spacing: 0; }
+    .meta { font: 13px/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
+    .gloss { color: var(--muted); font: italic 16px/1.2 var(--book); }
+    .label { color: var(--muted); font: 600 14px/1.35 var(--sans); }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; padding-top: 20px; }
+    .pair > div + div { border-left: 1px solid var(--rule); padding-left: 29px; }
+    .pair > div:first-child { padding-right: 23px; }
+    .hour { display: flex; align-items: baseline; gap: 16px; }
+    .hour time { font: italic 25px/1 var(--book); }
+    .hour strong { font: 700 56px/1.13 var(--song); letter-spacing: .1em; }
+    .stems { margin-top: 15px; display: flex; align-items: baseline; gap: 11px; }
+    .stems span { font: 700 26px/1.2 var(--song); }
+    .stems b { padding: 0 3px; border: 1.5px solid var(--red); color: var(--red); font-weight: inherit; }
+    .finding { margin-top: 10px; font-size: 15px; }
+    .finding .gloss { margin-left: 6px; }
+
+    .relations .pair { padding-top: 18px; }
+    .rel-title { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+    .rel-title time { font: 32px/1 var(--book); }
+    .rel-title strong { font: 700 22px/1.2 var(--song); }
+    .route { display: grid; grid-template-columns: auto minmax(12px,1fr) auto; gap: 10px; align-items: center; margin-top: 8px; }
+    .route .ends { font: 700 23px/1.2 var(--song); letter-spacing: .04em; }
+    .route .line { height: 1px; background: var(--muted); opacity: .75; }
+    .route .meaning { min-width: 108px; font-size: 14px; text-align: right; }
+    .route .meaning i { font: italic 16px var(--book); }
+    .route .changed { color: var(--red); font-weight: inherit; }
+    .route.clash .line { background: transparent; border-top: 1px dashed var(--muted); }
+    .relation-key { margin-top: 17px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 14px; }
+    .relation-key i { font: italic 16px var(--book); margin-left: 5px; }
+    .corpus { background: #12392f; color: #fbf7eb; }
+    .corpus figcaption { border-color: #87948a; }
+    .corpus .meta, .corpus .gloss { color: #d8dfcf; }
+    .counts { display: grid; grid-template-columns: .94fr 1.1fr 1.24fr; margin: 24px 0 20px; }
+    .counts > div { display: flex; flex-direction: column-reverse; gap: 4px; }
+    .counts > div + div { border-left: 1px solid #839486; padding-left: 20px; }
+    .counts dt { font: 600 16px/1.3 var(--sans); }
+    .counts dt i { display: block; margin-top: 2px; }
+    .counts dd { font: 58px/1.04 var(--book); letter-spacing: -.045em; font-variant-numeric: lining-nums tabular-nums; }
+    .cadence { display: grid; grid-template-columns: max-content 1fr max-content; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid #839486; }
+    .cadence time { font: 14px var(--mono); }
+    .ticks { position: relative; display: flex; justify-content: space-between; align-items: center; height: 12px; }
+    .ticks:before { content: ""; height: 1px; background: #93a294; position: absolute; left: 0; right: 0; }
+    .ticks b { position: relative; height: 7px; width: 1px; background: #f0e3c7; }
+    .ticks b:first-child, .ticks b:last-child { height: 12px; }
+    .trace-body { display: grid; grid-template-columns: 26% 1fr; align-items: center; padding-top: 18px; }
+    .relation-type { font: 700 53px/1.12 var(--song); color: var(--ink); }
+    .relation-type span { display: block; margin-top: 5px; font: italic 21px/1.2 var(--book); }
+    .receipt { border-left: 1px solid var(--rule); padding-left: 23px; }
+    .receipt > div { display: grid; grid-template-columns: 6.8em 1fr; align-items: baseline; gap: 6px; padding: 6px 0; }
+    .receipt dt { font: 13px/1.3 var(--mono); color: var(--muted); }
+    .receipt dd { font: 16px/1.3 var(--mono); overflow-wrap: anywhere; }
+    @media (max-width: 590px) {
+      main { gap: 15px; }
+      figure { padding: 18px 18px 19px; }
+      figcaption { align-items: flex-start; gap: 5px; padding-bottom: 10px; }
+      h2 { font-size: 23px; }
+      h2 i { display: block; margin: 3px 0 0; font-size: 16px; }
+      .meta { font-size: 12px; padding-top: 3px; }
+      .pair { padding-top: 13px; }
+      .pair > div:first-child { padding-right: 10px; }
+      .pair > div + div { padding-left: 14px; }
+      .hour { flex-direction: column; gap: 3px; }
+      .hour time { font-size: 19px; }
+      .hour strong { font-size: 40px; }
+      .stems { flex-wrap: wrap; column-gap: 6px; margin-top: 6px; }
+      .stems .label { width: 100%; font-size: 13px; }
+      .stems span { font-size: 22px; }
+      .finding { font-size: 14px; }
+      .finding .gloss { display: block; margin: 2px 0 0; font-size: 14px; }
+      .relations .pair { grid-template-columns: 1fr; padding-top: 3px; }
+      .relations .pair > div { padding: 10px 0; }
+      .relations .pair > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+      .rel-title { margin-bottom: 6px; }
+      .rel-title time { font-size: 25px; }
+      .rel-title strong, .route .ends { font-size: 19px; }
+      .route { margin-top: 4px; }
+      .route .meaning { min-width: 98px; }
+      .relation-key { margin-top: 0; font-size: 12px; }
+      .relation-key i { display: block; margin: 3px 0 0; font-size: 14px; }
+      .counts { display: block; margin: 8px 0 10px; }
+      .counts > div, .counts > div + div { flex-direction: row-reverse; justify-content: space-between; align-items: center; border-left: 0; padding: 7px 0; }
+      .counts > div + div { border-top: 1px solid #57756a; }
+      .counts dd { font-size: 41px; }
+      .counts dt { width: 41%; font-size: 15px; }
+      .counts dt i { font-size: 14px; }
+      .cadence { padding-top: 10px; }
+      .cadence time { font-size: 12px; }
+      .trace-body { display: block; padding-top: 12px; }
+      .relation-type { font-size: 35px; }
+      .relation-type span { display: inline; margin-left: 8px; font-size: 19px; }
+      .receipt { padding-left: 10px; margin-top: 12px; }
+      .receipt > div { grid-template-columns: minmax(48px, .34fr) 1fr; gap: 4px; }
+      .receipt dt { font-size: 12px; }
+      .receipt dd { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <figure id="hidden-stems" aria-labelledby="hidden-caption">
+      <figcaption id="hidden-caption"><h2>時支藏干 <i lang="en">Hidden stems</i></h2><span class="meta">1903.03.12</span></figcaption>
+      <div class="pair">
+        <div>
+          <p class="hour"><time>00:30</time><strong>甲子</strong></p>
+          <p class="stems"><small class="label">子中藏</small><span>癸</span></p>
+          <p class="finding">符合本版從殺格 <i class="gloss" lang="en">Matches the rule</i></p>
+        </div>
+        <div>
+          <p class="hour"><time>02:30</time><strong>乙丑</strong></p>
+          <p class="stems"><small class="label">丑中藏</small><span><b>己</b> 癸 辛</span></p>
+          <p class="finding">己土在丑通根 <i class="gloss" lang="en">The Day Master has a root</i></p>
+        </div>
+      </div>
+    </figure>
+
+    <figure id="branch-pairs" class="relations" aria-labelledby="branch-caption">
+      <figcaption id="branch-caption"><h2>同日兩個時辰 <i lang="en">Branch relations</i></h2><span class="meta">1991.10.18</span></figcaption>
+      <div class="pair">
+        <div>
+          <p class="rel-title"><time>06:30</time><strong>卯時</strong></p>
+          <p class="route"><span class="ends">戌 · 卯</span><span class="line"></span><span class="meaning">六合 <i lang="en">Combine</i></span></p>
+          <p class="route clash"><span class="ends">酉 · <b class="changed">卯</b></span><span class="line"></span><span class="meaning">相沖 <i lang="en">Clash</i></span></p>
+        </div>
+        <div>
+          <p class="rel-title"><time>08:30</time><strong>辰時</strong></p>
+          <p class="route clash"><span class="ends">戌 · <b class="changed">辰</b></span><span class="line"></span><span class="meaning">相沖 <i lang="en">Clash</i></span></p>
+          <p class="route"><span class="ends">酉 · 辰</span><span class="line"></span><span class="meaning">六合 <i lang="en">Combine</i></span></p>
+        </div>
+      </div>
+      <p class="relation-key">月支戌，日支酉。 <i lang="en">戌 is the month branch. 酉 is the day branch.</i></p>
+    </figure>
+
+    <figure id="sampling" class="corpus" aria-labelledby="sampling-caption">
+      <figcaption id="sampling-caption"><h2>命盤庫取樣 <i lang="en">The corpus in numbers</i></h2><span class="meta">v2.1.0</span></figcaption>
+      <dl class="counts">
+        <div><dt>公曆日期 <i class="gloss" lang="en">Calendar days</i></dt><dd>46,347</dd></div>
+        <div><dt>代表出生時刻 <i class="gloss" lang="en">Birth time slots</i></dt><dd>556,164</dd></div>
+        <div><dt>排運樣本 <i class="gloss" lang="en">Chart records</i></dt><dd>1,112,328</dd></div>
+      </dl>
+      <div class="cadence" aria-label="每天十二個代表時刻，每兩小時取樣一次"><time>00:30</time><div class="ticks" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><time>22:30</time></div>
+    </figure>
+
+    <figure id="rule-trace" class="trace" aria-labelledby="trace-caption">
+      <figcaption id="trace-caption"><h2>從盤面查規則 <i lang="en">Tracing a reading</i></h2><span class="meta">1997.08.15 · 08:30</span></figcaption>
+      <div class="trace-body">
+        <p class="relation-type">相破<span lang="en">Destruction</span></p>
+        <dl class="receipt">
+          <div><dt>ruleId</dt><dd>day-hour-destruction</dd></div>
+          <div><dt>ref</dt><dd>/interactions/1/id</dd></div>
+          <div><dt>value</dt><dd>DESTRUCTION:day:丑|hour:辰</dd></div>
+        </dl>
+      </div>
+    </figure>
+  </main>
+</body>
+</html>
