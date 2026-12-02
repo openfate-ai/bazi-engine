@@ -1,14 +1,28 @@
-# OpenFate Bazi Engine (Four Pillars)
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/hero-en-small-dark.webp">
+  <source media="(max-width: 700px)" srcset="learn/figures/hero-en-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="learn/figures/hero-en-dark.webp">
+  <img src="learn/figures/hero-en.webp" width="100%" alt="OpenFate Bazi Engine: 1,112,328 Bazi chart records, open source. True Solar Time, 28 patterns, 14.46 million reading chapters, 1900 to 2026.">
+</picture>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@openfate/bazi-engine"><img alt="npm" src="https://img.shields.io/npm/v/@openfate/bazi-engine?style=flat-square&label=npm&labelColor=1f2328&color=e0301e"></a>
+  <a href="https://github.com/openfate-ai/bazi-engine/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/openfate-ai/bazi-engine/ci.yml?branch=main&style=flat-square&label=tests&labelColor=1f2328&color=57606a"></a>
+  <a href="LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-57606a?style=flat-square&labelColor=1f2328"></a>
+  <a href="corpus/DATASET-LICENSE.md"><img alt="Data: CC BY 4.0" src="https://img.shields.io/badge/data-CC%20BY%204.0-57606a?style=flat-square&labelColor=1f2328"></a>
+  <a href="https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0"><img alt="Corpus v2.1.0" src="https://img.shields.io/badge/corpus-v2.1.0-57606a?style=flat-square&labelColor=1f2328"></a>
+</p>
+
+<p align="center"><a href="https://openfate-ai.github.io/bazi-engine/library/"><strong>Read a chart</strong></a>　·　<a href="https://openfate-ai.github.io/bazi-engine/library/atlas/">Explore 28 patterns</a>　·　<a href="https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0">Download the corpus</a>　·　<a href="#developer">Developer guide</a>　·　<a href="README.md">繁體中文</a></p>
 
 Calculate the Four Pillars in TypeScript or open a chart in your browser. The public corpus contains **1.11 million chart records and 14.46 million reading chapters** in Traditional Chinese. Each passage points back to the chart features it uses.
 
-[**Read a chart**][library] · [Explore 28 patterns][atlas] · [Download the corpus][release] · [繁體中文](README.md)
-
 <p><a id="one-character"></a><a id="which-of-these-charts-did-ren-tieqiao-call-his-own"></a>
 <picture>
-  <source media="(max-width: 560px)" srcset="learn/one-character-mobile.webp">
-  <source media="(max-width: 1023px)" srcset="learn/one-character-tablet.webp">
-  <img width="100%" src="learn/one-character.webp" title="The books are a cover illustration. The charts come from Ren’s commentary, 官殺." alt="One Character Apart. Two charts from Ren Tieqiao’s commentary, in year, month, day and hour order. Chart A reads 癸丑, 戊午, 丙午, 壬辰. Chart B reads 癸巳, 戊午, 丙午, 壬辰. Only the year branch changes, from 丑 to 巳.">
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/one-character-small-dark.webp">
+  <source media="(max-width: 700px)" srcset="learn/figures/one-character-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="learn/figures/one-character-dark.webp">
+  <img src="learn/figures/one-character.webp" width="100%" alt="One Character Apart. Two charts from Ren Tieqiao’s commentary, in year, month, day and hour order. Chart A reads 癸丑, 戊午, 丙午, 壬辰. Chart B reads 癸巳, 戊午, 丙午, 壬辰. Only the year branch changes, from 丑 to 巳.">
 </picture></p>
 
 <details>
@@ -27,18 +41,25 @@ Two modern dates reproduce the Four Pillars Ren recorded for himself. Both examp
 
 <a id="contents"></a><a id="start-here"></a>
 
-**Contents**　[Classics and patterns](#guide) · [Worked readings](#readings) · [Chart archive](#archive) · [Developer guide](#developer) · [Corrections and licensing](#credits)
+| Section | What you'll find |
+| :-- | :-- |
+| [**01　Classics and patterns**](#guide) | Classical cases read against 28 pattern rules |
+| [**02　Worked readings**](#readings) | Same birthday, different hour: what changes |
+| [**03　Chart archive**](#archive) | 1.11M records, 1900–2026, offline-ready |
+| [**04　Developer guide**](#developer) | TypeScript SDK, rule IDs and MCP |
 
 <a id="guide"></a><a id="learn-to-read-a-chart"></a>
 
-## Classics and chart patterns
+## 01　Classics and chart patterns
 
 Shen Xiaozhan’s *Zi Ping Zhen Quan* (《子平真詮》) starts with the month branch. Find the Heavenly Stems hidden there, then look for the same characters among the visible year, month and hour stems. The field guide pairs the classical treatment with worked charts and gives page references for the passages it cites. [English field guide](learn/en.md) · [Editions and page references](learn/sources.md)
 
 ### How one hidden stem changes a classification
 
 <picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/hidden-stems-small-dark.webp">
   <source media="(max-width: 700px)" srcset="learn/figures/hidden-stems-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="learn/figures/hidden-stems-dark.webp">
   <img src="learn/figures/hidden-stems.webp" width="100%" alt="March 12, 1903. At 00:30 the 甲子 hour branch holds 癸 alone and the chart matches the rule. At 02:30 the 乙丑 hour branch holds 己, 癸 and 辛. The hidden 己 roots the Day Master.">
 </picture>
 
@@ -55,7 +76,7 @@ The seven lessons lead up to luck cycles and annual readings. Try an unseen char
 
 <a id="readings"></a><a id="how-the-birth-hour-changes-a-reading"></a>
 
-## What changes when the birth hour moves?
+## 02　What changes when the birth hour moves?
 
 On August 15, 1997, the first three pillars are 丁丑, 戊申 and 己丑. Both examples use the female input, 120° east, UTC+8, True Solar Time and the 23:00 day boundary. Moving the birth time from 08:30 to 12:30 changes the hour pillar and the question in the relationship chapter.
 
@@ -82,7 +103,9 @@ OpenFate wrote these scenarios for the selected rules. Open the evidence beneath
 ### Two charts with a clash and a combination
 
 <picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/branch-pairs-small-dark.webp">
   <source media="(max-width: 700px)" srcset="learn/figures/branch-pairs-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="learn/figures/branch-pairs-dark.webp">
   <img src="learn/figures/branch-pairs.webp" width="100%" alt="October 18, 1991. At 06:30 the hour 卯 combines with the month 戌 and clashes with the day 酉. At 08:30 the hour 辰 clashes with the month and combines with the day.">
 </picture>
 
@@ -105,10 +128,12 @@ On July 1, 2026, both records have the annual pillar 丙午. The female record i
 
 <a id="archive"></a><a id="offline-corpus"></a>
 
-## The open chart archive
+## 03　The open chart archive
 
 <picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/sampling-small-dark.webp">
   <source media="(max-width: 700px)" srcset="learn/figures/sampling-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="learn/figures/sampling-dark.webp">
   <img src="learn/figures/sampling.webp" width="100%" alt="Corpus v2.1.0. Sampling 12 times a day from 00:30 to 22:30 across 46,347 days gives 556,164 time slots. Two direction inputs per slot give 1,112,328 chart records.">
 </picture>
 
@@ -181,7 +206,7 @@ For model evaluation, group records by Four Pillars combination before splitting
 
 <a id="developer"></a><a id="reproduce-the-example"></a>
 
-## Developer guide
+## 04　Developer guide
 
 Calculate a chart locally and retrieve its relationship chapter, rule ID and evidence. The live reading is in Traditional Chinese and runs without an API key. [npm package][npm] · [SDK checks][ci] · [Install the MCP server for Claude or Cursor][mcp-install]
 
@@ -190,7 +215,9 @@ npm install @openfate/bazi-engine@^2.1.0
 ```
 
 <picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/rule-trace-small-dark.webp">
   <source media="(max-width: 700px)" srcset="learn/figures/rule-trace-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="learn/figures/rule-trace-dark.webp">
   <img src="learn/figures/rule-trace.webp" width="100%" alt="August 15, 1997 at 08:30. The destruction rule is day-hour-destruction. Its evidence reference /interactions/1/id has the value DESTRUCTION:day:丑|hour:辰.">
 </picture>
 

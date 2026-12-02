@@ -1,14 +1,28 @@
-# OpenFate 子平八字引擎
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/hero-zh-small-dark.webp">
+  <source media="(max-width: 700px)" srcset="learn/figures/hero-zh-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="learn/figures/hero-zh-dark.webp">
+  <img src="learn/figures/hero-zh.webp" width="100%" alt="OpenFate 子平八字引擎：1,112,328 筆八字排盤樣本，開源。真太陽時排盤、28 類格局、1,446 萬章解讀、1900 至 2026 年。">
+</picture>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@openfate/bazi-engine"><img alt="npm" src="https://img.shields.io/npm/v/@openfate/bazi-engine?style=flat-square&label=npm&labelColor=1f2328&color=e0301e"></a>
+  <a href="https://github.com/openfate-ai/bazi-engine/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/openfate-ai/bazi-engine/ci.yml?branch=main&style=flat-square&label=tests&labelColor=1f2328&color=57606a"></a>
+  <a href="LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-57606a?style=flat-square&labelColor=1f2328"></a>
+  <a href="corpus/DATASET-LICENSE.md"><img alt="Data: CC BY 4.0" src="https://img.shields.io/badge/data-CC%20BY%204.0-57606a?style=flat-square&labelColor=1f2328"></a>
+  <a href="https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0"><img alt="Corpus v2.1.0" src="https://img.shields.io/badge/corpus-v2.1.0-57606a?style=flat-square&labelColor=1f2328"></a>
+</p>
+
+<p align="center"><a href="https://openfate-ai.github.io/bazi-engine/library/"><strong>線上讀盤</strong></a>　·　<a href="https://openfate-ai.github.io/bazi-engine/library/atlas/">查 28 類格局</a>　·　<a href="https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0">下載命盤庫</a>　·　<a href="#developer">開發手冊</a>　·　<a href="README.en.md">English</a></p>
 
 用 TypeScript 排四柱，也可以直接在線上讀盤。開放命盤庫收錄 **111 萬筆排盤樣本、1,446 萬章繁體中文生活解讀**。解讀附有盤面依據，可以從段落查回四柱或起運資料。
 
-[**線上讀盤**][library] · [查 28 類格局][atlas] · [下載命盤庫][release] · [English](README.en.md)
-
 <p><a id="one-character"></a><a id="一字之差哪一張是任鐵樵的八字"></a>
 <picture>
-  <source media="(max-width: 560px)" srcset="learn/one-character-mobile.webp">
-  <source media="(max-width: 1023px)" srcset="learn/one-character-tablet.webp">
-  <img width="100%" src="learn/one-character.webp" title="書冊為封面示意圖，命例取自《滴天髓闡微》〈官殺〉。" alt="《一字之差》對讀任鐵樵《滴天髓闡微》兩例。依年、月、日、時排列，第一造是癸丑、戊午、丙午、壬辰，第二造是癸巳、戊午、丙午、壬辰。兩造只差年支丑與巳。">
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/one-character-small-dark.webp">
+  <source media="(max-width: 700px)" srcset="learn/figures/one-character-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="learn/figures/one-character-dark.webp">
+  <img src="learn/figures/one-character.webp" width="100%" alt="《一字之差》對讀任鐵樵《滴天髓闡微》兩例。依年、月、日、時排列，第一造是癸丑、戊午、丙午、壬辰，第二造是癸巳、戊午、丙午、壬辰。兩造只差年支丑與巳。">
 </picture></p>
 
 <details>
@@ -27,11 +41,16 @@
 
 <a id="contents"></a><a id="從哪裡開始"></a>
 
-**本頁目錄**　[古籍與格局](#guide)　·　[生活解讀](#readings)　·　[命盤資料庫](#archive)　·　[開發手冊](#developer)　·　[勘誤與授權](#credits)
+| 章節 | 讀什麼 |
+| :-- | :-- |
+| [**01　古籍與格局**](#guide) | 古籍命例對讀 28 類格局判準 |
+| [**02　生活解讀**](#readings) | 同一天出生，換個時辰，解讀怎麼變 |
+| [**03　開放命盤庫**](#archive) | 1900–2026 年 111 萬筆樣本，可離線查 |
+| [**04　開發手冊**](#developer) | TypeScript SDK、規則編號與 MCP |
 
 <a id="guide"></a><a id="classics"></a><a id="跟著命例學八字"></a>
 
-## 古籍與格局
+## 01　古籍與格局
 
 沈孝瞻《子平真詮》談月令取格。跟讀時，可以先圈出月支裡的藏干，再看哪些字也出現在年、月、時的天干。教材把原書命式和現代排盤放在一起，讀到有疑問的地方，可以翻回對應的影印頁。[月令取格命例](learn/schools.md) · [古籍版本與頁碼](learn/sources.md)
 
@@ -40,7 +59,9 @@
 ### 丑裡的「己」，為什麼會改判從殺格？
 
 <picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/hidden-stems-small-dark.webp">
   <source media="(max-width: 700px)" srcset="learn/figures/hidden-stems-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="learn/figures/hidden-stems-dark.webp">
   <img src="learn/figures/hidden-stems.webp" width="100%" alt="1903 年 3 月 12 日。00:30 是甲子時，子藏癸，符合本版從殺格。02:30 換成乙丑，丑中藏己、癸、辛，己土在丑通根。">
 </picture>
 
@@ -59,7 +80,7 @@
 
 <a id="readings"></a><a id="換個時辰解讀差在哪裡"></a><a id="看一張盤怎麼變成一段解讀"></a>
 
-## 同一天出生，解讀差在哪裡？
+## 02　同一天出生，解讀差在哪裡？
 
 1997 年 8 月 15 日，兩張女盤都是丁丑年、戊申月、己丑日。早上八點半是戊辰時，中午十二點半是庚午時。同樣寫買菜，兩篇感情章問了不同的事。
 
@@ -88,7 +109,9 @@
 ### 兩張盤都有合、有沖，牽到的是哪一柱？
 
 <picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/branch-pairs-small-dark.webp">
   <source media="(max-width: 700px)" srcset="learn/figures/branch-pairs-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="learn/figures/branch-pairs-dark.webp">
   <img src="learn/figures/branch-pairs.webp" width="100%" alt="1991 年 10 月 18 日。06:30 卯時，月支戌與卯六合，日支酉與卯相沖。08:30 辰時，月支戌與辰相沖，日支酉與辰六合。">
 </picture>
 
@@ -111,10 +134,12 @@
 
 <a id="archive"></a><a id="下載-19002026-八字命盤庫"></a>
 
-## 開放命盤庫
+## 03　開放命盤庫
 
 <picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/sampling-small-dark.webp">
   <source media="(max-width: 700px)" srcset="learn/figures/sampling-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="learn/figures/sampling-dark.webp">
   <img src="learn/figures/sampling.webp" width="100%" alt="命盤庫 v2.1.0。46,347 個公曆日期，每天從 00:30 到 22:30 取 12 個代表時刻。共 556,164 個時刻，每個時刻有兩筆排運輸入，共 1,112,328 筆樣本。">
 </picture>
 
@@ -190,7 +215,7 @@ print(chart["readings"]["work"]["evidence"])
 
 <a id="developer"></a><a id="sdk-start"></a><a id="用-javascript-重現首頁的兩張盤"></a><a id="用-javascript-重排-1997-年的兩張盤"></a>
 
-## 開發手冊
+## 04　開發手冊
 
 在本機重排 1997 年的兩張盤，可以拿到繁中感情章、規則編號與原始盤面欄位。SDK 不需要 API 金鑰。[npm 套件][npm] · [SDK 測試與建置][ci] · [在 Claude 或 Cursor 安裝 MCP][mcp-install]
 
@@ -199,7 +224,9 @@ npm install @openfate/bazi-engine@^2.1.0
 ```
 
 <picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/rule-trace-small-dark.webp">
   <source media="(max-width: 700px)" srcset="learn/figures/rule-trace-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="learn/figures/rule-trace-dark.webp">
   <img src="learn/figures/rule-trace.webp" width="100%" alt="1997 年 8 月 15 日 08:30。相破的感情章規則是 day-hour-destruction。其引用 /interactions/1/id 的值是 DESTRUCTION:day:丑|hour:辰。">
 </picture>
 
