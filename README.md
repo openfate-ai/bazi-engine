@@ -13,7 +13,9 @@
   <a href="https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0"><img alt="Corpus v2.1.0" src="https://img.shields.io/badge/corpus-v2.1.0-eaeaea?style=flat-square&labelColor=0e0e0d"></a>
 </p>
 
-<p align="center"><a href="https://openfate-ai.github.io/bazi-engine/library/"><strong>線上讀盤</strong></a>　·　<a href="https://openfate-ai.github.io/bazi-engine/library/atlas/">查 28 類格局</a>　·　<a href="https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0">下載命盤庫</a>　·　<a href="#developer">開發手冊</a>　·　<a href="README.en.md">English</a></p>
+<p align="center"><a href="https://openfate-ai.github.io/bazi-engine/library/"><strong>線上讀盤</strong></a>　·　<a href="https://openfate-ai.github.io/bazi-engine/library/atlas/">查 28 類格局</a>　·　<a href="https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0">下載命盤庫</a>　·　<a href="#developer">開發手冊</a>　·　<a href="README.zh-Hans.md">简体中文</a>　·　<a href="README.en.md">English</a></p>
+
+<p align="center"><em>排盤算法與判準全部公開：可以查證，可以改寫，也可以重算整個命盤庫。</em></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/stats-zh-small-dark.webp">
@@ -22,7 +24,7 @@
   <img src="learn/figures/stats-zh.webp" width="100%" alt="1,112,328 筆排盤樣本、14,460,264 章生活解讀、28 類格局判準、1900 至 2026 年逐日取樣。">
 </picture>
 
-用 TypeScript 排四柱，也可以直接在線上讀盤。開放命盤庫收錄 **111 萬筆排盤樣本、1,446 萬章繁體中文生活解讀**。解讀附有盤面依據，可以從段落查回四柱或起運資料。
+用 TypeScript 排四柱，也可以直接在線上讀盤。開放命盤庫收錄 **111 萬筆排盤樣本、1,446 萬章繁體中文生活解讀**。解讀附有盤面依據，可以從段落查回四柱或起運資料。想直接看自己的盤，到 [OpenFate 線上排盤][chart-cta] 輸入出生時間即可。
 
 <p><a id="one-character"></a><a id="一字之差哪一張是任鐵樵的八字"></a>
 <picture>
@@ -46,6 +48,16 @@
 
 在現代命盤庫裡，有兩個上午八點半排出了任鐵樵自記的四柱。兩例均取東經 120°、UTC+8，並換算真太陽時。[1953 年 6 月 24 日][ren1953] · [2013 年 6 月 9 日][ren2013]
 
+<a id="dataset"></a>
+
+| 命盤庫版本 | 出生輸入 | 不同四柱 | 生活解讀 | 流年觀察 | 年份 |
+| :-- | --: | --: | --: | --: | :-- |
+| **[成稿版 v2.1.0][release]**（2026‑11‑23） | **1,112,328** | **402,736** | **14,460,264 章** | **100,092,240 筆** | 1900–2026 |
+| [初版 v1.0.0][v1-release]（2026‑11‑22） | 850,296 | 340,343 | 每盤 13 段技術解讀 | — | 1930–2026 |
+| 變化 | +30.8% | +18.3% | 改為 13 章生活解讀 | 新增 | 往前補 30 年 |
+
+每筆樣本的生活解讀中位數約 10,834 字（抽 308 筆，範圍 10,098–11,377 字）。v2.1 重寫各章開頭：132 組相鄰時辰的職涯比對裡，建議不同的組數由 v2.0 的 0 組變成 74 組。[版本清單][manifest]
+
 <a id="contents"></a><a id="從哪裡開始"></a>
 
 | 章節 | 讀什麼 |
@@ -54,6 +66,11 @@
 | [**02　生活解讀**](#readings) | 同一天出生，換個時辰，解讀怎麼變 |
 | [**03　開放命盤庫**](#archive) | 1900–2026 年 111 萬筆樣本，可離線查 |
 | [**04　開發手冊**](#developer) | TypeScript SDK、規則編號與 MCP |
+| [**05　引擎能做什麼**](#capabilities) | 真太陽時、歷史夏令時、換日、秒級起運、地支關係 |
+| [**06　更新紀錄**](#changelog) | 2026 年 3 月到 12 月的版本 |
+| [**07　開源範圍**](#scope) | 哪些在這個倉庫，哪些留在 OpenFate.ai |
+| [**08　勘誤、貢獻與授權**](#credits) | 怎麼回報、怎麼改規則、怎麼引用 |
+| [**09　關於與聯絡**](#about) | 理念、技術組成與聯絡方式 |
 
 <a id="guide"></a><a id="classics"></a><a id="跟著命例學八字"></a>
 
@@ -294,9 +311,61 @@ console.log(chart.fourPillars, chapter.parts[0].text, chapter.parts[0].ref);
 
 </details>
 
+<a id="capabilities"></a>
+
+## 05　引擎能做什麼
+
+| 能力 | 做法 | 原始碼 |
+| :-- | :-- | :-- |
+| 真太陽時 | 預設開啟，依出生地經度修正，回傳修正前後的時間 | [pillars.ts](src/core/pillars.ts) |
+| 歷史時區與夏令時 | 傳 IANA 時區名稱即可查當年的偏移與夏令時，也可手動指定 | [dst-civil 測試](tests/dst-civil.test.ts) |
+| 農曆輸入 | `calendarType: 'lunar'` 直接用農曆生日排盤 | [types.ts](src/types.ts) |
+| 換日規則 | 預設午夜換日，可改子初（23:00）換日，夜子時另有測試 | [late-zi 測試](tests/late-zi-doctrine.test.ts) |
+| 秒級起運 | `DAYUN_SECOND_V2` 算到秒，並附節氣與出生的 UTC 時刻 | [dayun-timing.ts](src/core/dayun-timing.ts) |
+| 地支關係 | 沖、六合、半合、三合、三會、刑、破、害 8 類，每次出現都保留，附固定編號 | [interactions.ts](src/core/interactions.ts) |
+| 盤面欄位 | 十神、藏干、納音、旬空、十二長生 | [pillars.ts](src/core/pillars.ts) |
+| 可追溯解讀 | 感情章回傳規則編號、規則版本與盤面依據 | [relationship.ts](src/readings/relationship.ts) |
+| 格局判準 | 12 類月令格局與 16 類特殊格局 | [格局圖鑑](corpus/ATLAS.md) |
+| 與正式站一致 | 用 OpenFate.ai 正式環境的固定命例比對輸出 | [app-parity 測試](tests/app-parity.test.ts) |
+
+<a id="changelog"></a>
+
+## 06　更新紀錄
+
+| 日期 | 版本 | 內容 |
+| :-- | :-- | :-- |
+| 2026‑12‑02 | README | 改為墨色封面與黑白圖版，支援深色模式，加入「一字之差」古籍命例 |
+| 2026‑11‑25 | 命盤搜尋 | 上線命盤搜尋索引與 28 類格局圖鑑 |
+| 2026‑11‑24 | SDK v2.2.0 | 13 章閱讀器與大運練習 |
+| 2026‑11‑23 | 命盤庫 v2.1.0、SDK v2.1.0 | 古籍課程、從盤面寫起的各章開頭、六對同日異時命例、可追溯解讀與雙盤示範 |
+| 2026‑11‑22 | 命盤庫 v1.0.0、v2.0.0 | 首次公開命盤庫，v2.0 擴到 1900–2026 年、1,112,328 筆 |
+| 2026‑09‑20 | v2.0.0 | 地支關係改為每次出現都保留，新增秒級起運 `DAYUN_SECOND_V2` |
+| 2026‑09‑16 | v1.1.3 | 歷史夏令時改由 IANA 時區資料推算 |
+| 2026‑07‑02 | v1.1.1–v1.1.2 | 修正夏令時偏移，補大運測試 |
+| 2026‑06‑18 | v1.1.0 | 確定性排盤引擎：相同輸入一定得到相同結果 |
+| 2026‑03‑22 | v1.0.0 | 第一版 |
+
+完整紀錄見 [Releases](https://github.com/openfate-ai/bazi-engine/releases)。
+
+<a id="scope"></a>
+
+## 07　開源範圍
+
+這個倉庫的引擎從 OpenFate.ai 的核心排盤程式抽出，正式站用同一套規則，`app-parity` 測試負責檢查兩邊輸出一致。
+
+| 在這個倉庫 | 留在 OpenFate.ai |
+| :-- | :-- |
+| 排盤引擎（MIT） | 付費完整報告 |
+| 開放命盤庫與原創解讀（CC BY 4.0） | AI 對話與問答 |
+| 28 類格局判準與圖鑑 | 帳號、點數與會員 |
+| 線上閱讀器、命盤搜尋與古籍課程 | 紫微斗數、西洋占星等其他系統 |
+| 全部測試與重建命盤庫的腳本 | |
+
 <a id="credits"></a><a id="改規則再跑一次"></a>
 
-## 勘誤與授權
+## 08　勘誤、貢獻與授權
+
+歡迎提 Issue 與 Pull Request。流程與檢查清單在 [CONTRIBUTING.md](CONTRIBUTING.md)，社群守則在 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
 
 **修改解讀規則**時，請更新規則版本，並附兩個命例。一張應選到新規則，另一張應保留原來的建議。[感情章規則](src/readings/relationship.ts) · [回歸命例](tests/relationship-reading.test.ts)
 
@@ -320,7 +389,17 @@ npm run build:pages
 
 > 資料來源：OpenFate《開放八字命盤庫》，[成稿版 v2.1.0][release]，採 [CC BY 4.0][cc] 授權。
 
-[回本頁目錄](#contents) · [線上讀盤][library] · [English](README.en.md)
+<a id="about"></a>
+
+## 09　關於與聯絡
+
+**理念**　八字的每一步都該查得到出處：哪條規則、哪個版本、看了盤上哪幾個字。所以引擎、判準、命盤庫和古籍對照都公開，任何人都能重算、挑錯、改寫。
+
+**技術組成**　TypeScript SDK（npm `@openfate/bazi-engine`）· Python 3 重建與驗證腳本 · GitHub Pages 靜態閱讀器 · [OpenFate MCP][mcp]（在 Claude、Cursor 等 AI 客戶端查盤）
+
+**聯絡**　問題與建議請開 [GitHub Issue][issues]。產品與合作請見 [OpenFate.ai](https://openfate.ai/zh-hant?utm_source=github&utm_medium=readme&utm_campaign=bazi_engine)。
+
+[回本頁目錄](#contents) · [線上讀盤][library] · [简体中文](README.zh-Hans.md) · [English](README.en.md)
 
 [library]: https://openfate-ai.github.io/bazi-engine/library/
 [atlas]: https://openfate-ai.github.io/bazi-engine/library/atlas/
@@ -353,3 +432,5 @@ npm run build:pages
 [course-issue]: https://github.com/openfate-ai/bazi-engine/issues/new?template=reading-course-review.yml
 [cc]: https://creativecommons.org/licenses/by/4.0/
 [chart]: https://openfate.ai/zh-hant/bazi-chart
+[chart-cta]: https://openfate.ai/zh-hant/bazi-chart?utm_source=github&utm_medium=readme&utm_campaign=bazi_engine
+[v1-release]: https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v1.0.0

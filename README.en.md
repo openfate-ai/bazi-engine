@@ -13,7 +13,9 @@
   <a href="https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0"><img alt="Corpus v2.1.0" src="https://img.shields.io/badge/corpus-v2.1.0-eaeaea?style=flat-square&labelColor=0e0e0d"></a>
 </p>
 
-<p align="center"><a href="https://openfate-ai.github.io/bazi-engine/library/"><strong>Read a chart</strong></a>　·　<a href="https://openfate-ai.github.io/bazi-engine/library/atlas/">Explore 28 patterns</a>　·　<a href="https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0">Download the corpus</a>　·　<a href="#developer">Developer guide</a>　·　<a href="README.md">繁體中文</a></p>
+<p align="center"><a href="https://openfate-ai.github.io/bazi-engine/library/"><strong>Read a chart</strong></a>　·　<a href="https://openfate-ai.github.io/bazi-engine/library/atlas/">Explore 28 patterns</a>　·　<a href="https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0">Download the corpus</a>　·　<a href="#developer">Developer guide</a>　·　<a href="README.md">繁體中文</a>　·　<a href="README.zh-Hans.md">简体中文</a></p>
+
+<p align="center"><em>Every calculation rule is public: check it, change it, and recompute the whole corpus.</em></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="learn/figures/stats-en-small-dark.webp">
@@ -22,7 +24,7 @@
   <img src="learn/figures/stats-en.webp" width="100%" alt="1,112,328 chart records, 14,460,264 reading chapters, 28 pattern rules, sampled daily from 1900 to 2026.">
 </picture>
 
-Calculate the Four Pillars in TypeScript or open a chart in your browser. The public corpus contains **1.11 million chart records and 14.46 million reading chapters** in Traditional Chinese. Each passage points back to the chart features it uses.
+Calculate the Four Pillars in TypeScript or open a chart in your browser. The public corpus contains **1.11 million chart records and 14.46 million reading chapters** in Traditional Chinese. Each passage points back to the chart features it uses. To see your own chart, enter your birth time at [OpenFate][chart-cta].
 
 <p><a id="one-character"></a><a id="which-of-these-charts-did-ren-tieqiao-call-his-own"></a>
 <picture>
@@ -46,6 +48,16 @@ Chart B. In his commentary on *Di Tian Sui* (《滴天髓闡微》), Ren looked 
 
 Two modern dates reproduce the Four Pillars Ren recorded for himself. Both examples use 08:30 civil time at 120° east, UTC+8, with True Solar Time correction. [June 24, 1953][ren1953] · [June 9, 2013][ren2013]
 
+<a id="dataset"></a>
+
+| Corpus edition | Birth inputs | Distinct pillars | Reading chapters | Annual observations | Years |
+| :-- | --: | --: | --: | --: | :-- |
+| **[v2.1.0][release]** (2026‑11‑23) | **1,112,328** | **402,736** | **14,460,264** | **100,092,240** | 1900–2026 |
+| [v1.0.0][v1-release] (2026‑11‑22) | 850,296 | 340,343 | 13 technical segments per chart | — | 1930–2026 |
+| Change | +30.8% | +18.3% | 13 everyday-life chapters | new | 30 more years |
+
+The median sample carries about 10,834 Chinese characters of readings (308 sampled, range 10,098–11,377). v2.1 rewrote every chapter opening: across 132 adjacent-hour career comparisons, pairs with different advice went from 0 in v2.0 to 74. [Edition manifest][manifest]
+
 <a id="contents"></a><a id="start-here"></a>
 
 | Section | What you'll find |
@@ -54,6 +66,11 @@ Two modern dates reproduce the Four Pillars Ren recorded for himself. Both examp
 | [**02　Worked readings**](#readings) | Same birthday, different hour: what changes |
 | [**03　Chart archive**](#archive) | 1.11M records, 1900–2026, offline-ready |
 | [**04　Developer guide**](#developer) | TypeScript SDK, rule IDs and MCP |
+| [**05　What the engine does**](#capabilities) | True Solar Time, historical DST, day boundary, second-level Da Yun, branch relations |
+| [**06　Changelog**](#changelog) | Releases from March to December 2026 |
+| [**07　Open-source scope**](#scope) | What lives here and what stays on OpenFate.ai |
+| [**08　Corrections, contributing and licensing**](#credits) | How to report, change rules and cite |
+| [**09　About and contact**](#about) | Mission, stack and how to reach us |
 
 <a id="guide"></a><a id="learn-to-read-a-chart"></a>
 
@@ -383,9 +400,61 @@ To run the comparison page locally, clone this repository, run `npm ci` and `npm
 
 </details>
 
+<a id="capabilities"></a>
+
+## 05　What the engine does
+
+| Capability | How it works | Source |
+| :-- | :-- | :-- |
+| True Solar Time | On by default; corrects by birth longitude and returns both clock and solar time | [pillars.ts](src/core/pillars.ts) |
+| Historical timezones and DST | Pass an IANA timezone name to get that date's offset and DST, or set them explicitly | [dst-civil tests](tests/dst-civil.test.ts) |
+| Lunar input | `calendarType: 'lunar'` accepts a lunar birthday | [types.ts](src/types.ts) |
+| Day boundary | Midnight by default, or switch to 23:00 (子初); late-zi hours have their own tests | [late-zi tests](tests/late-zi-doctrine.test.ts) |
+| Second-level Da Yun onset | `DAYUN_SECOND_V2` computes to the second and returns the UTC instants it used | [dayun-timing.ts](src/core/dayun-timing.ts) |
+| Branch relations | Clash, six combinations, half combinations, trines, directional sets, punishment, destruction, harm; every occurrence kept with a stable ID | [interactions.ts](src/core/interactions.ts) |
+| Chart fields | Ten Gods, hidden stems, Na Yin, void branches, twelve growth stages | [pillars.ts](src/core/pillars.ts) |
+| Traceable readings | The relationship chapter returns rule ID, rules version and evidence | [relationship.ts](src/readings/relationship.ts) |
+| Pattern rules | 12 month-command patterns and 16 special patterns | [Pattern atlas](corpus/ATLAS.md) |
+| Production parity | Outputs are checked against fixed cases from OpenFate.ai production | [app-parity tests](tests/app-parity.test.ts) |
+
+<a id="changelog"></a>
+
+## 06　Changelog
+
+| Date | Version | What changed |
+| :-- | :-- | :-- |
+| 2026‑12‑02 | README | Ink cover, black-and-white figures, dark mode, the One Character Apart case |
+| 2026‑11‑25 | Chart search | Chart-pattern search index and the 28-pattern atlas |
+| 2026‑11‑24 | SDK v2.2.0 | 13-chapter reader and Da Yun practice |
+| 2026‑11‑23 | Corpus v2.1.0, SDK v2.1.0 | Classical lessons, chart-led chapter openings, six same-day/different-hour pairs, traceable readings and the two-chart demo |
+| 2026‑11‑22 | Corpus v1.0.0, v2.0.0 | First public corpus; v2.0 extends to 1900–2026 and 1,112,328 records |
+| 2026‑09‑20 | v2.0.0 | Every branch-relation occurrence kept; second-level Da Yun onset `DAYUN_SECOND_V2` |
+| 2026‑09‑16 | v1.1.3 | Historical DST derived from IANA timezone data |
+| 2026‑07‑02 | v1.1.1–v1.1.2 | DST offset fix and Da Yun tests |
+| 2026‑06‑18 | v1.1.0 | Deterministic engine: the same input always gives the same chart |
+| 2026‑03‑22 | v1.0.0 | First release |
+
+Full history: [Releases](https://github.com/openfate-ai/bazi-engine/releases).
+
+<a id="scope"></a>
+
+## 07　Open-source scope
+
+The engine in this repository is extracted from the OpenFate.ai core. Production uses the same rules, and the `app-parity` tests check that both give the same output.
+
+| In this repository | Stays on OpenFate.ai |
+| :-- | :-- |
+| Calculation engine (MIT) | Paid full reports |
+| Open corpus and original readings (CC BY 4.0) | AI chat and Q&A |
+| 28 pattern rules and the atlas | Accounts, points and membership |
+| Online reader, chart search and classical lessons | Zi Wei Dou Shu, Western astrology and other systems |
+| All tests and the corpus rebuild scripts | |
+
 <a id="credits"></a><a id="contributing"></a>
 
-## Corrections and licensing
+## 08　Corrections, contributing and licensing
+
+Issues and pull requests are welcome. The workflow and checklist are in [CONTRIBUTING.md](CONTRIBUTING.md); community standards are in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 A reading rule change should include a chart that selects the new rule and a second chart that keeps its original advice. Update the rules version. From the project root, run `npm ci`, `npm test`, `npm run build` and `npm run build:pages`. [Tests](tests) · [Reading rules](src/readings/relationship.ts)
 
@@ -395,7 +464,17 @@ For a calendar discrepancy, include the civil input, timezone, longitude, day bo
 
 The code is available under [MIT](LICENSE). The chart data and original readings use [CC BY 4.0][cc], which permits commercial reuse and adaptation. Credit OpenFate, link to the source and license, and identify any changes. [Dataset attribution](corpus/DATASET-LICENSE.md)
 
-[Back to contents](#contents) · [Read a chart][library] · [繁體中文](README.md)
+<a id="about"></a>
+
+## 09　About and contact
+
+**Mission**　Every step of a Bazi reading should be traceable: which rule, which version, which characters on the chart. So the engine, the rules, the corpus and the classical cross-references are all public, for anyone to recompute, challenge or rewrite.
+
+**Stack**　TypeScript SDK (npm `@openfate/bazi-engine`) · Python 3 rebuild and audit scripts · static reader on GitHub Pages · [OpenFate MCP][mcp] for Claude, Cursor and other AI clients
+
+**Contact**　Questions and suggestions: open a [GitHub issue][issues]. Product and partnerships: [OpenFate.ai](https://openfate.ai/en?utm_source=github&utm_medium=readme&utm_campaign=bazi_engine).
+
+[Back to contents](#contents) · [Read a chart][library] · [繁體中文](README.md) · [简体中文](README.zh-Hans.md)
 
 [library]: https://openfate-ai.github.io/bazi-engine/library/
 [atlas]: https://openfate-ai.github.io/bazi-engine/library/atlas/
@@ -429,3 +508,5 @@ The code is available under [MIT](LICENSE). The chart data and original readings
 [course-issue]: https://github.com/openfate-ai/bazi-engine/issues/new?template=reading-course-review.yml
 [cc]: https://creativecommons.org/licenses/by/4.0/
 [chart]: https://openfate.ai/en/bazi-chart
+[chart-cta]: https://openfate.ai/en/bazi-chart?utm_source=github&utm_medium=readme&utm_campaign=bazi_engine
+[v1-release]: https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v1.0.0
